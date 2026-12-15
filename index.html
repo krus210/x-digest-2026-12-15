@@ -1,0 +1,920 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X Weekly Digest · 2026-12-15</title>
+
+<meta name="theme-color" content="#f5f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style data-reading-theme="v1">
+/* Книжная тема дайджестов v1. Описание и примеры: reading-theme.md. Вставляет apply-reading-theme.py. */
+:root{
+  --bg:#f5f0e8; --card:#fffdf9; --ink:#2b2826; --muted:#6b655f; --faint:#9a938b;
+  --line:#e8dfd2; --accent:#b0603d; --accent-soft:#f7e4d7; --sage:#4d6a50; --sage-soft:#e3ede2;
+  --lav-soft:#ebe7f5; --sky-soft:#e2ecf3; --code:#f1eae0;
+  --r:22px; --gap:12px;
+  --sans:"Golos Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--sans);overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;height:auto}
+b,strong{font-weight:600}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+h1{font-size:44px;line-height:1.1;font-weight:700;margin:6px 0 16px}
+h2{font-size:30px;line-height:1.15;font-weight:700}
+h3{font-size:24px;line-height:1.25;font-weight:700}
+h3 a{color:inherit}
+h4{font-size:18px;line-height:1.3;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:var(--accent)}
+code,.k{font-family:var(--mono);font-size:.86em;background:var(--code);color:#5b4636;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+pre{background:var(--code);border-radius:12px;padding:12px 14px;overflow:auto;font-size:14px}
+pre code{background:none;padding:0}
+.accent,.em{color:var(--accent)}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+#progress,.dot,.lk,.shot .zoom:not(button),.rv-hide{display:none!important}
+.rv{opacity:1!important;transform:none!important}
+
+/* Layout */
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+main{display:block}
+section{margin:0 auto}
+footer{text-align:center;color:var(--faint);font-size:14px;padding:48px 20px 64px}
+
+/* Navigation: one line, scrolls sideways on phones */
+nav{position:sticky;top:0;z-index:40;background:rgba(245,240,232,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:780px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;color:var(--muted);font-size:15px;padding:6px 12px;border-radius:999px}
+.nav-links a:hover{text-decoration:none;color:var(--ink)}
+.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.nav-links small{color:var(--faint);margin-left:3px}
+
+/* Hero */
+.hero{padding-top:44px;padding-bottom:8px}
+header.hero:not(.wrap){max-width:none;padding-left:0;padding-right:0}
+.eyebrow{display:inline-block;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 4px}
+.sub,.hero>.lead,.hero .wrap>.lead{font-size:19px;line-height:1.55;color:var(--muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--muted)}
+.chip b{color:var(--ink)}
+
+/* Blocks: white rounded panels on pastel background */
+.talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.radar-wrap,.filtered{background:var(--card);border-radius:var(--r);padding:28px 32px;margin:0 0 var(--gap)}
+.talk .lab,.box h2{font-size:15px;font-weight:600;color:var(--accent);margin:0 0 8px;letter-spacing:0}
+.talk p:last-child,.box>*:last-child{margin-bottom:0}
+
+/* Section heads */
+.shead{display:flex;align-items:center;gap:12px;margin:56px 0 18px}
+.shead .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:16px}
+.shead .count{color:var(--faint);font-size:16px;font-weight:600}
+section>.lead,.wrap>.lead,.topic-intro .lead{color:var(--muted);font-size:17px;margin:-6px 0 18px}
+.topic-intro{margin:0}
+.grid,.tricks,.items,.watch{display:block}
+
+/* Card anatomy */
+.trick-head,.item-head,.card-top{display:block;margin:0 0 6px}
+.tnum{display:block;color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.04em;margin:0 0 4px}
+.card-top{color:var(--faint);font-size:14px}
+.card-top span{margin-right:8px}
+.who,.byline,.card .meta,.date,.srcline{color:var(--muted);font-size:14.5px}
+.who,.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 18px}
+.byline span{color:var(--faint)}
+.au{font-weight:600}
+.src-tag,.rt,.lbl{color:var(--faint)}
+.cat,.tag{display:inline-block;background:var(--lav-soft);color:#5a5470;border-radius:999px;padding:1px 10px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.card .meta{background:none;padding:0;border-radius:0;margin:8px 0 6px}
+.orig{color:var(--faint);font-size:14.5px;font-style:italic;margin-bottom:12px}
+.lead-in,.gist,.copy p,.about p{font-size:17.5px}
+.problem{font-weight:400}
+.lab,.try-lab,.point-label,.flow-label,.apply-panel h4,.why b,.risk b,.gap b{display:block;font-size:15px;font-weight:600;color:var(--accent);margin:0 0 6px;letter-spacing:0;text-transform:none}
+.why b,.risk b,.gap b{display:inline;margin:0}
+.about,.key{margin:0 0 16px}
+.try,.apply-panel{background:var(--accent-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.try ul,.apply-panel ol{margin-bottom:0}
+.measure{color:var(--muted)}
+.key-point{display:block;background:var(--sage-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.key-point .point-label{color:var(--sage)}
+.key-point strong{display:block;font-size:18px;line-height:1.4;margin:0 0 6px}
+.key-point p{margin:0;color:var(--ink)}
+.flow-block{margin:18px 0}
+.flow-label span{color:var(--faint);font-weight:400}
+.mini-flow{list-style:none;padding:0;counter-reset:none}
+.mini-flow li{display:flex;gap:12px;align-items:baseline}
+.flow-index{color:var(--accent);font-weight:700;font-size:14px;min-width:22px}
+.apply-caption{color:var(--muted)}
+.why,.risk,.gap{margin:14px 0}
+.risk,.gap{color:var(--muted)}
+.srcline{margin-top:10px}
+details{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";}
+details[open] summary::before{content:"− ";}
+details[open] summary{margin-bottom:10px}
+summary span{display:none}
+dl{margin:0}
+dt{font-weight:600;color:var(--accent);font-size:15px;margin-top:10px}
+dd{margin:2px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px}
+.links a{font-weight:600}
+.links svg,.src svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-1px;margin-right:4px}
+
+/* Figures */
+figure{margin:20px 0;max-width:100%}
+.shot{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;margin-inline:auto}
+.shot img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto}
+.shot .badge{position:absolute;top:8px;left:8px;background:rgba(255,253,249,.92);color:var(--muted);font-size:12px;padding:2px 9px;border-radius:999px}
+button.zoom{all:unset;display:block;width:100%;cursor:zoom-in}
+button.zoom span{display:none}
+figcaption{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:8px}
+figcaption b{color:var(--ink)}
+.figbar{color:var(--muted);font-size:14px}
+
+/* Watch / radar / plan / meta */
+.watch-item h4{margin:0 0 4px}
+.watch-item .who{margin:4px 0 10px}
+.watch-item p:last-of-type{margin-bottom:8px}
+.watch-item .src{font-weight:600}
+.radar{margin:0;padding-left:20px}
+.radar li{margin-bottom:12px}
+.radar a{text-decoration:none!important}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer;user-select:none}
+.check .box{width:22px;height:22px;flex:0 0 auto;border:2px solid var(--faint);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:2px;background:none;padding:0}
+.check .box svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.check.done .box{background:var(--sage);border-color:var(--sage)}
+.check.done .box svg{opacity:1}
+.check.done .txt{color:var(--faint);text-decoration:line-through}
+.check .txt{flex:1}
+.check .when{color:var(--muted);font-size:13px;background:var(--sky-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.review-box label{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+.review-box label:last-child{margin-bottom:0}
+.review-box input[type=checkbox]{width:20px;height:20px;margin-top:4px;accent-color:var(--sage);flex:0 0 auto}
+.meta{font-size:14.5px;color:var(--muted)}
+.meta>div{margin-bottom:4px}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.funnel{color:var(--muted)}
+.filtered{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14.5px;color:var(--muted)}
+.plan{background:var(--card);border-radius:var(--r);padding:24px 28px 24px 48px}
+.top5{padding-left:22px;margin:0}
+.top5 li span{display:block;color:var(--muted);font-size:15px}
+.toc{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc b{color:var(--faint);font-weight:600}
+
+/* Search and filters */
+.toolbar,.tools-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.search-label{display:block;width:100%}
+.search-label span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=search],.search{width:100%;flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+.flt,.reset{font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:7px 14px;background:var(--bg);color:var(--muted);cursor:pointer}
+.box .flt{background:var(--bg)}
+.flt.on{background:var(--accent);color:#fff}
+.reset{background:none;color:var(--accent);font-weight:600}
+.result,.found,.empty{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+
+/* Desktop sidebar (AI Engineering list) */
+.side{display:none}
+@media (min-width:1320px){
+  .side{display:block;position:fixed;left:24px;top:84px;width:250px;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px;line-height:1.4;scrollbar-width:thin}
+  .side ol{padding-left:22px;margin:0}
+  .side li{margin-bottom:8px}
+  .side a{color:var(--muted)}
+}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(43,40,38,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 16px 32px;overflow:auto;cursor:zoom-out}
+#lb.on,#lb.open{display:flex}
+#lb img{max-width:94vw;max-height:78vh;border-radius:12px;background:#fff}
+#lbbox,.lbinner{max-width:94vw;background:#fff;border-radius:12px;overflow:auto;max-height:calc(100vh - 140px)}
+#lbbox img,.lbinner img{display:block;width:100%;height:auto;max-width:100%;max-height:none;border-radius:0}
+#lb .lbcap{color:#f5f0e8;font-size:14.5px;line-height:1.5;margin-top:14px;max-width:760px;text-align:center}
+#lb .lbbtn,#lb .lbsrc{margin-top:12px;display:inline-flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
+#lb .lbbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#lb .close{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:26px;line-height:44px;text-align:center;cursor:pointer;padding:0}
+
+/* Phones */
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  h1{font-size:31px}
+  h2{font-size:25px}
+  h3{font-size:21px}
+  .sub,.hero>.lead,.hero .wrap>.lead{font-size:17px}
+  .talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.filtered{padding:20px 18px;border-radius:18px}
+  .try,.apply-panel,.key-point{padding:14px 16px;margin-left:-4px;margin-right:-4px}
+  .lead-in,.gist,.copy p,.about p{font-size:17px}
+  .shead{margin-top:40px}
+  .plan{padding:20px 18px 20px 38px}
+  .nav-in{padding:8px 12px;gap:10px}
+  .brand{font-size:14px}
+  .check{padding:12px 14px}
+  .check{flex-wrap:wrap}
+  .check .when{margin-left:34px}
+  figure{margin:16px -6px}
+  article .about,article .key{padding:0!important;background:none!important;border:0!important}
+}
+</style>
+
+<style data-visual-html-responsive="v1">
+:root {
+  --page-gutter: 22px;
+  --gutter: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: visible !important;
+}
+
+.wrap,
+.nav-in,
+footer,
+[data-mobile-container] {
+  width: 100% !important;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter) !important;
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+.grid > *,
+.hero-grid > *,
+.split > *,
+.quotes > *,
+.checks > *,
+.facts > *,
+.tools > *,
+.debate > *,
+.nav-links,
+.navlinks,
+.shead > *,
+.sec-head > *,
+.tl-item,
+.timeline > *,
+[data-mobile-stack] > * {
+  min-width: 0;
+}
+
+img,
+video,
+audio,
+canvas,
+iframe,
+figure {
+  max-width: 100% !important;
+}
+
+img,
+video,
+canvas {
+  height: auto;
+}
+
+video,
+audio,
+iframe {
+  display: block;
+  width: 100% !important;
+}
+
+iframe {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+svg {
+  max-width: 100%;
+}
+
+pre,
+table,
+.tbl,
+[data-mobile-scroll] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+table,
+.tbl {
+  display: block;
+}
+
+[data-mobile-scroll] > svg {
+  width: 640px !important;
+  min-width: 640px !important;
+  max-width: none !important;
+  height: auto;
+}
+
+.k,
+.srcline,
+.srcline code,
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.tc,
+.t,
+.timecode,
+.trick-head h3,
+.item-head h3,
+.check .txt,
+.talk p,
+.trick p,
+.trick li,
+.item p,
+.item li,
+.card p,
+.card li,
+.quote .q,
+.quote .ru,
+blockquote .ru,
+.tl-item p,
+.timeline p,
+.deb li,
+.callout,
+.fact .d,
+.tool .desc,
+[data-mobile-copy],
+[data-mobile-copy] p,
+[data-mobile-copy] li,
+[data-mobile-copy] dd,
+[data-mobile-wrap],
+code:not(pre code),
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.links .src {
+  max-width: 100%;
+}
+
+.src,
+.links .src {
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 18px;
+    --gutter: 18px;
+    --radius: 14px;
+  }
+
+  .nav-in,
+  nav .wrap {
+    min-height: 60px;
+    height: auto !important;
+    gap: 8px !important;
+    padding-block: 8px !important;
+  }
+
+  .brand,
+  .navbrand {
+    display: none !important;
+  }
+
+  .nav-links,
+  .navlinks {
+    width: 100%;
+    margin-left: 0 !important;
+    padding-bottom: 2px;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-links::-webkit-scrollbar,
+  .navlinks::-webkit-scrollbar {
+    display: block;
+    height: 2px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  [data-seek] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  a[data-seek],
+  button[data-seek],
+  span[data-seek] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links a,
+  .navlinks a {
+    flex: 0 0 auto;
+    padding: 9px 8px !important;
+  }
+
+  section {
+    padding-block: 52px 36px !important;
+    scroll-margin-top: 56px !important;
+  }
+
+  header.hero,
+  .hero {
+    padding-block: 24px 24px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 36px) !important;
+    line-height: 1.1;
+    margin-top: 18px;
+  }
+
+  .g2,
+  .g3,
+  .g4,
+  .grid:not(.g2):not(.g3):not(.g4),
+  .hero-grid,
+  .split,
+  .quotes,
+  .checks,
+  .facts,
+  .tools,
+  .debate,
+  [data-mobile-stack="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-mobile-stack="flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]):has(> svg[viewBox]) {
+    max-width: 100%;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]) {
+    width: 640px !important;
+    min-width: 640px !important;
+    max-width: none !important;
+    height: auto;
+  }
+
+  .talk,
+  .trick,
+  .item,
+  .card,
+  .quote,
+  .fact,
+  .check:not(ul),
+  .check > li,
+  .deb,
+  .thesis,
+  .thesis-card,
+  blockquote,
+  .callout,
+  [data-mobile-card] {
+    padding: 20px 18px !important;
+  }
+
+  blockquote {
+    margin-inline: 0 !important;
+  }
+
+  .trick-head,
+  .item-head,
+  .shead,
+  .sec-head,
+  .code .bar,
+  .tl-head,
+  blockquote footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .shead,
+  .sec-head {
+    align-items: flex-start;
+    margin-bottom: 20px !important;
+  }
+
+  .shead h2,
+  .sec-head h2 {
+    font-size: 24px !important;
+  }
+
+  .shead .src,
+  .sec-head .src {
+    margin-left: 0 !important;
+  }
+
+  .trick-head .tnum,
+  .item-head .tnum {
+    min-width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .trick-head h3,
+  .item-head h3 {
+    padding-top: 4px;
+    font-size: 20px;
+  }
+
+  .who {
+    padding-left: 0;
+  }
+
+  .about,
+  .key,
+  .try,
+  .risk {
+    padding: 15px 16px;
+  }
+
+  .hero .sub,
+  .hero .lede,
+  .hero .lead,
+  .lead,
+  .lede,
+  .sec-sub,
+  .talk p,
+  .trick p,
+  .trick li,
+  .item p,
+  .item li,
+  .card p,
+  .card li,
+  .quote .q,
+  .quote .ru,
+  blockquote .ru,
+  .tl-item p,
+  .timeline p,
+  .check .txt,
+  .check > li,
+  .deb li,
+  .callout,
+  .fact .d,
+  .tool .desc,
+  .watch-item p,
+  [data-mobile-copy],
+  [data-mobile-copy] p,
+  [data-mobile-copy] li,
+  [data-mobile-copy] dd {
+    font-size: 16px !important;
+  }
+
+  .fact {
+    align-items: flex-start;
+  }
+
+  .fact .v {
+    min-width: 0 !important;
+  }
+
+  .tl {
+    padding-left: 24px;
+  }
+
+  .tl-thumbs .shot {
+    width: 100% !important;
+  }
+
+  .links {
+    align-items: stretch;
+  }
+
+  .links .src {
+    min-height: 44px;
+    padding: 9px 11px;
+  }
+
+  .check:not(ul) {
+    flex-wrap: wrap;
+  }
+
+  .check .txt {
+    flex: 1 1 220px;
+  }
+
+  #lb,
+  .lightbox {
+    padding: 16px !important;
+  }
+
+  footer {
+    padding-block: 36px 60px !important;
+  }
+}
+</style>
+</head><body data-digest-date="2026-12-15"><div id="progress"></div>
+<nav aria-label="Темы дайджеста"><div class="nav-in"><a class="brand" href="#top"><span class="dot"></span>X / WEEKLY</a><div class="nav-links"><a href="#memory">Память и контекст <small>5</small></a><a href="#tools">Инструменты <small>9</small></a><a href="#workflow">Skills и процессы <small>8</small></a><a href="#radar">Радар</a></div></div></nav>
+<header class="hero wrap" id="top"><div class="eyebrow">8 декабря — 15 декабря 2026</div><h1>Неделя, когда проверку агента вынесли из промпта в конвейер</h1><p class="sub">22 материала из X за 8–15 декабря. Как Anthropic решает, какому PR нужен человек, и проверяет AI-ревью на своих прошлых багах. Почему правило в AGENTS.md агент нарушает, даже когда видит его, и чем заменить «перепроверь» в harness. Как держать длинный вывод инструментов и prompt cache вне счёта, проверять память агента бенчмарком, давать агенту собственную identity и доступ к секретам, Postgres и телеметрии без лишних прав.</p><div class="chips"><span class="chip"><b>22</b> материала</span><span class="chip"><b>3</b> темы</span></div><div class="talk"><div class="lab">С чего начать</div><p>Начните со статьи Anthropic о code review при росте PR в 12 раз. Команда собрала за год инциденты, reverts, fix-forward и проваленные канарейки и стала проверять на них AI-ревью и классификатор риска. После этого изменения низкого риска вливает один человек, а рискованные части кода, вроде биллинга и credentials, проходят через двоих; reverts на 1 000 изменений упали с 4,9 до 1,6. Для своего Go-сервиса из этого получается конкретный план: список PR с revert и hotfix как eval, команда /eval-builder для проверки правил REVIEW.md и политика одобрения по путям.</p></div><div class="toolbar"><label class="search-label"><span>Найти материал</span><input id="search" type="search" placeholder="Память, MCP, hooks…" autocomplete="off"></label></div><p id="result" class="result" role="status" aria-live="polite">Показано 22 из 22</p></header><main><div class="wrap"><p id="empty" class="empty" hidden>По этому запросу ничего не найдено. Попробуйте другое слово.</p></div>
+<section class="wrap topic" id="memory"><div class="topic-intro"><div><div class="shead"><span class="num">5</span><h2>Память и контекст</h2></div><p class="lead">Что держать в контексте агента и как это проверить: длинный вывод инструментов по адресу вместо пересказа, сверка памяти с transcript, тёплый prompt cache во время долгих команд, неизменный префикс при динамических инструментах и бенчмарк памяти на реальных сессиях.</p></div></div><div class="grid" data-mobile-stack="grid"><article class="trick rv feature" id="card-1" data-card-id="2131260805001904413" data-section="memory" data-mobile-card>
+<div class="card-top"><span class="tnum">01</span><span>Инструмент · Fujitsu, open source</span></div>
+<h3>Хранить длинный вывод инструментов вне контекста и вызывать его по адресу: ARC от Fujitsu как hook для Claude Code и Codex</h3><div class="byline">Fujitsu Research, OneCompression; пересказ @ner0__chan по статье PC Watch <span>· 11 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Агент запускает <code>go test ./...</code>, <code>git log</code> или читает большой файл, и десятки тысяч символов вывода остаются в контексте до compaction. Обычная compaction заменяет их пересказом, и точная строка ошибки или хеш коммита теряются.</p><p>ARC (Addressable Recall Compaction) ставится одной командой <code>onecomp-arc install --host claude</code> или <code>--host codex</code> как <code>PostToolUse</code> hook. Вывод до <code>inline_max_chars</code> (по умолчанию 8 000 символов) проходит без изменений. Более длинный записывается в SQLite-архив сессии, а модель видит точную цитату: первые и последние строки, размер и готовые команды <code>onecomp-arc-recall</code> с <code>--grep</code> или <code>--lines</code>. Поиск предлагается первым, потому что обычно отвечает за один короткий вызов. Установщик добавляет разрешение на команду recall, поэтому агент может читать архив даже там, где остальные команды требуют одобрения. Для Codex нужен флаг <code>--codex-output-limit</code> (например, 400000): он записывает <code>tool_output_token_limit</code>, иначе Codex обрезает вывод раньше hook и ARC архивирует только оставшуюся часть; без флага установщик лишь предупреждает.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Длинный вывод сохраняется дословно и вызывается по ID и поиску, поэтому в контексте остаётся адрес и короткая цитата, а не пересказ.</strong><p data-mobile-copy>По документации, ограниченные выводы агентов (<code>tail</code>, <code>head -n</code>, сводка тестов) занимали 3 000–7 000 символов, а неограниченные — от 12 000 до 143 000. Порог 8 000 пропускает первые и архивирует вторые.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Адресуемая compaction вывода <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Bash, Read, Grep → вывод больше 8 000 символов</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>SQLite-архив сессии + цитата с ID</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Агент: recall --grep или --lines</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Поставьте ARC в отдельное окружение (<code>pip install --no-deps onecomp</code>, затем <code>onecomp-arc install --host claude --scope project --dry-run</code>) и посмотрите, какой hook он добавит.</li><li>Дайте агенту задачу с длинным выводом: успешный длинный вывод (например, <code>git log</code> или чтение большого файла) пройдёт через hook, а падающий <code>go test -v ./...</code> запускайте через <code>onecomp-arc --config .onecomp/compaction/config.json run -- go test -v ./...</code> (после <code>onecomp-arc --config .onecomp/compaction/config.json init</code>). Проверьте по transcript, что агент нашёл упавший тест через <code>--grep</code>, а не перечитал всё.</li><li>Сравните расход контекста той же задачи с ARC и без него через <code>/context</code> или счётчик токенов сессии.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Замена вывода встроенных инструментов работает в Claude Code 2.1.121 и новее. Упавшие команды Claude Code отправляет в <code>PostToolUseFailure</code>, который не умеет заменять вывод, поэтому длинные падающие тесты нужно запускать через <code>onecomp-arc run</code>. Цифры PC Watch — оценки Fujitsu из статьи: минус 80,3% чтения из GPU-памяти — расчёт для одной H200 против отбрасывания старой истории; 99% на Qwen3-8B — простой тест, вспомнит ли модель случайную строку из начала работы после замены контекста. Экономия GPU-памяти касается того, кто сам держит KV-кэш модели; при работе через API вы видите только экономию токенов контекста. Архив содержит команды и пути, которые могут быть чувствительными.</p></div></details>
+<div class="links"><a href="https://x.com/ner0__chan/status/2131260805001904413" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://fujitsuresearch.github.io/OneCompression/user-guide/arc-compaction/" target="_blank" rel="noopener">Документация ARC ↗</a><a href="https://pc.watch.impress.co.jp/docs/news/2163913.html" target="_blank" rel="noopener">PC Watch ↗</a></div></article><article class="trick rv" id="card-2" data-card-id="2132405033723379929" data-section="memory" data-mobile-card>
+<div class="card-top"><span class="tnum">02</span><span>Исследование · Anthropic</span></div>
+<h3>Сверять заметки памяти агента с transcript и держать стартовый слой маленьким: что Anthropic узнала о «dreaming»</h3><div class="byline">Anthropic, «The components of agent memory» (6 ноября); рекомендация @chasen_liao на этой неделе <span>· 14 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Агент пишет заметки в памяти по ходу работы, пока не знает, что пригодится. Ошибочная заметка потом читается и принимается на веру в следующих сессиях, а разросшаяся память съедает время на поиск по ней.</p><p>Anthropic разделяет запись и консолидацию. Во время сессии Claude сам решает, что сохранить; правила вида «записывай только провалы» сильным моделям мешали: Opus 5 и Opus 4.7 теряли значительную часть выигрыша от памяти. Отдельный проход «dreaming» перечитывает заметки рядом с исходными transcript: в Pokémon он нашёл в заметке неверную сторону, на которой стоит PokéCenter у Mt. Moon, исправил заметку, и агент прошёл дальше, а без исправления трижды падал с того же уступа. Dreaming также строит wiki: на корпусе Stainless (около 350 000 файлов) рост с 2 до 128 сессий поднял долю выполненных критериев на 25 вопросах с 13% до 48%. Верхний слой, который грузится в каждую сессию, должен оставаться маленьким: auto memory Claude Code грузит только первые 200 строк или 25 KB MEMORY.md как индекс.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Память агента нужно периодически проверять по первоисточнику — transcript, а в стартовый контекст поднимать только короткий индекс.</strong><p data-mobile-copy>Wiki помогала там, где ответ собирается из нескольких документов (на вопросах о слиянии 87% с wiki против 73% только с поиском), и не дала явного выигрыша на задаче LAB, где критерии в основном находятся текстовым поиском в одном документе.</p></aside>
+<figure><div class="shot" data-full="assets/2132405033723379929-1.png" data-href="https://www.anthropic.com/research/components-of-agent-memory" data-cap="Схема из статьи Anthropic: dreaming опирается на transcript и поднимает результат по слоям от заметок к wiki и короткому контексту, который грузится в каждую сессию." data-w="3840" data-h="1754" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2132405033723379929-1.png" alt="Схема Anthropic: между сессией и следующей сессией dreaming работает со слоями памяти; снизу transcripts как журнал событий, выше memory notes, memory representations вроде wiki и injected context, который грузится в каждую сессию" decoding="async" width="3840" height="1754"><span>Увеличить</span></button></div><figcaption>Схема из статьи Anthropic: dreaming опирается на transcript и поднимает результат по слоям от заметок к wiki и короткому контексту, который грузится в каждую сессию.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Три слоя памяти <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Сессия: заметки по суждению модели</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Dreaming: сверка с transcript, wiki, чистка</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Короткий индекс в старте следующей сессии</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Если ваш агент ведёт memory-файлы, раз в неделю запускайте отдельный проход: дать ему заметки и последние transcript и попросить отметить утверждения, которые transcript не подтверждает.</li><li>Ограничьте файл, который грузится в каждую сессию, индексом со ссылками на подробные заметки и проверьте его размер (ориентир Claude Code — 200 строк или 25 KB).</li><li>Если агент работает на сильной модели, уберите из инструкций памяти жёсткие правила «что записывать», оставив только назначение памяти, и сравните на нескольких повторяющихся задачах, растёт ли доля решённых. Для более слабых моделей подсказки «прочитай память и проверь гипотезы», наоборот, помогали.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Статья опубликована 6 ноября; в окно выпуска попала её рекомендация в X. Эксперименты — бенчмарки Anthropic (CL-Bench, Pokémon Red, LAB, корпус Stainless) на моделях Claude; в одном из LAB-заданий wiki разрослась больше исходных файлов. Готового dreaming для произвольного агента статья не даёт: эксперименты шли на Claude Managed Agents, а для старта Anthropic ссылается на свои cookbooks по dreaming и knowledge wiki. Dreaming требует отдельного compute, и сама статья советует направлять его на часто меняющиеся данные, а не проверять всю память.</p></div></details>
+<div class="links"><a href="https://x.com/chasen_liao/status/2132405033723379929" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">Статья Anthropic ↗</a></div></article><article class="trick rv" id="card-3" data-card-id="2132339808445870543" data-section="memory" data-mobile-card>
+<div class="card-top"><span class="tnum">03</span><span>PR в VS Code · experimental</span></div>
+<h3>Не платить за повторную запись кэша после долгого вызова инструмента: адаптивный TTL и keep-alive в Copilot runtime</h3><div class="byline">@OrenMe; PR #350904 и #353092 в microsoft/vscode <span>· 14 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">TTL prompt cache Claude по умолчанию — 5 минут. Агент запускает долгий интеграционный тест или человек уходит за кофе, кэш истекает, и следующий запрос заново пишет в кэш весь контекст — в эксперименте из PR это 190 485 токенов после <code>sleep 330</code>.</p><p>Copilot runtime умеет адаптивный prompt cache: выбирает TTL 5 минут или 1 час, когда второй дешевле, и при необходимости шлёт небольшие фоновые keep-alive запросы, чтобы кэш не остыл. В VS Code для сессий Agent Host Copilot с моделью Claude это включается экспериментальной настройкой <code>chat.copilot.adaptivePromptCache.variant</code> с вариантами <code>off</code>, <code>ttl_select</code>, <code>ttl_select_refresh</code> и <code>ttl_select_refresh_keepalive</code>. Вторая настройка <code>chat.copilot.compactionAtRunEnd.enabled</code> запускает назревшую compaction сразу по окончании прогона, пока кэш тёплый, а не при следующем запросе. Keep-alive отправляется только после порога «прогрева» сессии, поэтому в короткой свежей сессии его нет.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Цена паузы в работе агента — повторная запись всего контекста в кэш; её убирает дешёвый keep-alive до истечения TTL или выбор часового TTL.</strong><p data-mobile-copy>В ручном прогоне автора PR с контекстом около 190k токенов и командой <code>sleep 330</code>: без настройки следующий запрос записал в кэш 190 485 токенов, с настройкой — 168 токенов и один keep-alive. @OrenMe по тарифам Anthropic оценивает это примерно в 84% экономии на этой операции.</p></aside>
+<figure><div class="shot" data-full="assets/2132339808445870543-1.jpg" data-href="https://x.com/OrenMe/status/2132339808445870543" data-cap="Схема из поста @OrenMe: без адаптивного кэша вызов инструмента на 5,5 минуты переживает TTL в 5 минут, и около 190K токенов пишутся в кэш заново." data-w="1452" data-h="690" style="max-width:640px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2132339808445870543-1.jpg" alt="Схема из поста: кэш живёт 5 минут с момента старта инструмента, инструмент завершается на 5 минуте 30 секунд, кэш уже истёк, и нужно заново записать около 190K токенов" decoding="async" width="1452" height="690"><span>Увеличить</span></button></div><figcaption>Схема из поста @OrenMe: без адаптивного кэша вызов инструмента на 5,5 минуты переживает TTL в 5 минут, и около 190K токенов пишутся в кэш заново.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Тёплый кэш во время ожидания <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Долгий вызов инструмента &gt; 5 минут</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Keep-alive примерно через 4,5 минуты или TTL 1 час</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Следующий запрос читает кэш, а не пишет</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Посмотрите в логах своего агента или шлюза запросы после долгих команд (<code>go test ./...</code> с интеграционными тестами, миграции): если из кэша прочитано 0 токенов, а записан почти весь контекст, кэш истёк, и это его цена.</li><li>Если вы пишете собственный harness на Messages API, попробуйте TTL 1 час для длинных сессий и сравните суммарную стоимость кэша за день с пятиминутным: часовой TTL выгоден не всегда, поэтому runtime выбирает его адаптивно.</li><li>В VS Code Insiders включите <code>chat.copilot.adaptivePromptCache.variant</code> = <code>ttl_select_refresh_keepalive</code>, перезагрузите сессию Agent Host Copilot с моделью Claude и повторите проверку из PR: накопите большой контекст, попросите агента выполнить <code>sleep 330</code>, задайте <code>chat.agentHost.copilotSdk.logLevel</code> = <code>trace</code> и ищите в <code>~/.copilot/logs/process-*.log</code> событие <code>anthropic_prompt_cache_keepalive</code> примерно через 4,5 минуты.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Обе настройки экспериментальные; <code>compactionAtRunEnd</code> по умолчанию выключена, у <code>variant</code> по умолчанию пустое значение (остаётся поведение runtime), дефолты обеих может менять эксперимент ExP. Настройки применяются при создании или возобновлении сессии; первая версия <code>chat.copilot.adaptivePromptCache.enabled</code> заменена вариантом без миграции. Замер — один ручной прогон автора PR; оценка «~84% дешевле» — расчёт @OrenMe, а не измерение счёта. Keep-alive сам стоит денег, выгодность зависит от размера контекста и длины паузы.</p></div></details>
+<div class="links"><a href="https://x.com/OrenMe/status/2132339808445870543" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://github.com/microsoft/vscode/pull/350904" target="_blank" rel="noopener">PR #350904 ↗</a><a href="https://github.com/microsoft/vscode/pull/353092" target="_blank" rel="noopener">PR #353092 ↗</a></div></article><article class="trick rv" id="card-4" data-card-id="2132479643408322990" data-section="memory" data-mobile-card>
+<div class="card-top"><span class="tnum">04</span><span>Технический отчёт · MiniMax</span></div>
+<h3>Заморозить системный промпт и список инструментов между compaction, а новые схемы дописывать в конец: как MiniMax Code бережёт prefix cache</h3><div class="byline">MiniMax, отчёт «MiniMax Code: Harness Engineering for Agent Efficiency»; обсуждение @askalphaxiv <span>· 14 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">162 подключённых MCP-инструмента занимают около 46k токенов в каждом запросе ещё до начала работы. Если же пересобирать список инструментов при подключении или отключении MCP-сервера или ставить skill посреди сессии, меняется начало запроса, и весь кэшированный префикс с историей пересчитывается.</p><p>Отчёт сочетает две вещи. Tool Search: модель видит компактный каталог, а полную схему ищет по запросу; средний след MCP-инструмента падает с 285 до примерно 12 токенов. Compaction-window freezing: между двумя compaction системный промпт, объявления инструментов и каталог skills не меняются, найденные схемы остаются в результатах вызова tool_search, а изменения (подключённый сервер, установленный skill) приходят короткой заметкой (140–296 токенов) в сообщении пользователя после кэшированного префикса. По таблице отчёта, изменение skills без заморозки меняло системный промпт размером 6,8k уже с токена 863–4 531 и инвалидировало всю историю.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Всё, что меняется посреди сессии, дописывайте в конец истории, а стабильный префикс (системный промпт, инструменты, каталог) обновляйте только на compaction.</strong><p data-mobile-copy>На 54 парных сессиях заморозка подняла долю побайтно одинаковых префиксов после смены инструментов с 0% до 100% и сократила некэшированный вход на 95,9%. Отложенная загрузка схем на наборе из 162 инструментов вдвое уменьшила входные токены.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Prefix cache при динамических инструментах <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Каталог инструментов вместо 46k токенов схем</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Префикс заморожен до следующей compaction</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Новые схемы и skills — в конец истории</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Если ваш harness или MCP-шлюз меняет список инструментов на лету, проверьте, не пересобирает ли он системный промпт: сравните первые байты двух соседних запросов.</li><li>Перенесите динамику (подключённый сервер, загруженную схему, новый skill) в сообщение в конце истории и применяйте её к системной части только при compaction.</li><li>Сравните <code>cache_read</code> и некэшированный вход на одинаковом сценарии до и после изменения.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Цифры — отчёт MiniMax о собственном harness. У Tool Search есть цена: первый правильный вызов инструмента сдвигается примерно на один запрос позже, запросов на сессию становится на 26% больше, а ошибок вызова — вдвое больше (0,13 → 0,26 на сессию). Сравнение «как Claude Code при 57% меньшем числе токенов» сделано авторами на их наборе из 230 задач.</p></div></details>
+<div class="links"><a href="https://x.com/askalphaxiv/status/2132479643408322990" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://arxiv.org/abs/2612.13801" target="_blank" rel="noopener">Отчёт на arXiv ↗</a></div></article><article class="trick rv" id="card-5" data-card-id="2130837401824276699" data-section="memory" data-mobile-card>
+<div class="card-top"><span class="tnum">05</span><span>Бенчмарк и инструмент · Hugging Face</span></div>
+<h3>Проверить, находит ли память агента ответ в старых сессиях: recall-eval от Hugging Face на реальных transcript coding-агентов</h3><div class="byline">David Corvoysier, Hugging Face; пересказ @TeksEdge <span>· 10 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Инструменты памяти для coding-агентов обещают, что агент вспомнит решение недельной давности, но существующий бенчмарк LongMemEval построен на чатах. Сессия coding-агента — в основном вызовы инструментов и их результаты, и ответ часто лежит в коротком сообщении далеко от места, где названа тема: в примере из статьи — через 16 сообщений с вызовами инструментов.</p><p>Датасет <code>huggingface/recall-eval</code> содержит 676 вопросов в шести наборах на трёх языках: четыре набора из реальных transcript Claude Code, Codex, pi, OpenCode, Cursor и Gemini CLI, два — контрольные чаты без вызовов инструментов. Каждый вопрос сформулирован так, как его зададут через недели, и не делит с ответом ни одной цепочки из четырёх слов. Инструмент памяти загружает перечисленные сессии, отвечает на каждый вопрос, хиты сопоставляются с сообщениями, а <code>score.py</code> на стандартной библиотеке Python считает found@8, hit@1, hit@5, MRR и медианный размер ответа. Размер нужен, чтобы инструмент не набирал found@8, вываливая в контекст целые transcript.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Память агента оценивают по тому, находит ли она конкретное сообщение-ответ в первых восьми хитах с учётом медианного размера ответа, а не по ощущению «агент стал помнить».</strong><p data-mobile-copy>На чатах топ-30 базового BM25 на SQLite почти всегда содержит ответ, а reranker поднимает его в первые восемь, но на transcript coding-агентов его топ-30 вообще не содержит ответа в 19–33% вопросов. funes от Hugging Face с гибридным поиском и соседними репликами достигает 82–92% found@8 на четырёх coding-наборах.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Оценка памяти агента <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Сессии из sessions*.jsonl набора</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Вопросы с gold-сообщениями</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>score.py: found@8 и размер ответа</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Если используете memory-инструмент или MCP-память, прогоните его на одном coding-наборе recall-eval по четырём шагам из статьи и запишите found@8 и медианный размер ответа.</li><li>Сравните с базовой линией из <code>baseline.py</code> (BM25 и BM25 + reranker): если ваш инструмент не лучше, сложная память пока не окупается.</li><li>Для своих сессий соберите 20–30 вопросов «что мы решили про X» с указанием сообщения-ответа и используйте тот же <code>score.py</code>.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Набор <code>funes-memory</code> построен на сессиях разработки самого funes, цифры funes опубликованы его же авторами, и сам funes настраивали на этом датасете — авторы прямо пишут, что он «играет дома». Бенчмарк проверяет поиск по прошлым сессиям, а не то, как агент потом использует найденное.</p></div></details>
+<div class="links"><a href="https://x.com/TeksEdge/status/2130837401824276699" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://huggingface.co/blog/recall-eval" target="_blank" rel="noopener">Статья Hugging Face ↗</a><a href="https://huggingface.co/datasets/huggingface/recall-eval" target="_blank" rel="noopener">Датасет ↗</a></div></article></div></section><section class="wrap topic" id="tools"><div class="topic-intro"><div><div class="shead"><span class="num">9</span><h2>Инструменты и интеграции</h2></div><p class="lead">Через что агент получает доступ и как с ним работать: identity пользователя и собственный credential агента вместо общих ключей, секреты без значений, skills с запретами для миграций Postgres, асинхронные инструменты, открытая модель для наблюдаемости, роутинг моделей, разница между клиентами MCP и проверка переноса кода на Go.</p></div></div><div class="grid" data-mobile-stack="grid"><article class="trick rv" id="card-6" data-card-id="2131109397900501073" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">06</span><span>Разбор платформы · Uber Engineering</span></div>
+<h3>Дать агентам строить внутренние приложения без собственных ключей: Uber Vibe на одном MCP-сервере и skills</h3><div class="byline">Jason Varbedian, Uber; пересказ @vishalsingh2972 <span>· 10 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Сотрудники хотят собрать дашборд или трекер с помощью агента, а у платформы три вопроса: какие данные приложение может читать, кто подтвердит опасное действие и как проверить сборку до публикации. Сервисы с данными уже решают, кто что может видеть, и Uber не хотел заводить для AI вторую систему прав.</p><p>Vibe — это MCP-сервер и набор agent skills; он же веб-сервер, роутер MCP, test harness и контроль доступа. Приложение не хранит credentials: каждый вызов внутреннего сервиса идёт через MCP Gateway Uber с identity человека, который открыл приложение, и сервис применяет свои права. Вызов без проверенного человека отклоняется. Удаление и передачу приложения агент может только запросить: инструмент записывает запрос, Vibe шлёт личное сообщение с кнопками Confirm и Cancel, и действие выполняется, если человек подтвердил его за 30 минут. Перед публикацией агент выкладывает версию в staging-слот (их 11 на приложение) и гоняет end-to-end тесты в headless-браузере.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Права агента равны правам человека, от имени которого он действует: identity передаётся через шлюз, а не выдаётся приложению отдельным ключом.</strong><p data-mobile-copy>Создано более 30 000 приложений, с апреля 2026 года у них 25 000+ пользователей; больше половины авторов работают вне инженерии. Агенты же перенесли все 15 000+ приложений на новую схему хранения меньше чем за неделю, 15 000 из них — за один день, проверяя работу приложений end-to-end.</p></aside>
+<figure><div class="shot" data-full="assets/2131109397900501073-1.png" data-href="https://www.uber.com/us/en/blog/ai-vibe-coding/" data-cap="Схема из статьи Uber: удаление или передачу приложения агент только запрашивает, а выполняется оно после подтверждения человеком в течение 30 минут." data-w="2268" data-h="753" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2131109397900501073-1.png" alt="Схема Uber: владелец выдаёт права на просмотр, код и данные; удаление и передачу подтверждает лично; агент может только попросить: запрос записывается инструментом, Vibe шлёт сообщение с кнопками Confirm и Cancel, человек подтверждает в течение 30 минут" decoding="async" width="2268" height="753"><span>Увеличить</span></button></div><figcaption>Схема из статьи Uber: удаление или передачу приложения агент только запрашивает, а выполняется оно после подтверждения человеком в течение 30 минут.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Доступ агента через identity <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Агент вызывает инструмент Vibe MCP</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>MCP Gateway с identity пользователя</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Удаление или передача приложения → подтверждение в DM за 30 минут</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Проверьте, какие ключи держит ваш агент или внутренний MCP-сервер, и найдите вызовы, которые можно перевести на токен пользователя через шлюз.</li><li>Для необратимых операций (удаление, передача владения, массовые изменения) сделайте инструмент, который только создаёт запрос, а выполнение — после явного подтверждения человеком с тайм-аутом.</li><li>Перед публикацией изменений агента добавьте staging-копию и прогон e2e-проверки, результат которой агент получает обратно.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Все показатели — оценки Uber (экономия времени — по опросам владельцев приложений). Vibe работает только внутри компании на identity сотрудников; доступ для внешних людей Uber пока только изучает. Код платформы не открыт, переносится подход, а не инструмент.</p></div></details>
+<div class="links"><a href="https://x.com/vishalsingh2972/status/2131109397900501073" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://www.uber.com/us/en/blog/ai-vibe-coding/" target="_blank" rel="noopener">Статья Uber ↗</a></div></article><article class="trick rv" id="card-7" data-card-id="2130713228095168996" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">07</span><span>Продукт и замер · Databricks</span></div>
+<h3>Отдавать рутинные шаги сессии coding-агента дешёвым моделям: как Databricks измерила Smart Router почти на 800 инженерах</h3><div class="byline">Databricks AI Product and Engineering Team; анонс @databricks <span>· 9 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Команда по умолчанию запускает coding-агента на самой сильной модели для всего: и для решения, где искать причину инцидента, и для прогона сборки или запроса к логам. По данным Databricks, 82% их сессий шли на frontier-модели, хотя самая сильная модель была нужна только в 12%.</p><p>Unity Gateway Smart Router работает как шлюз между Claude Code или Codex и моделями. Frontier-модель ведёт сессию, планирует и принимает ключевые решения, а сборки, тесты и запросы уходят более дешёвым моделям, включая open-weight. В примере из статьи Opus 5.5 вёл расследование инцидента, GPT-6.1 Terra разбирал метрики и дашборды, а GLM-5.3 Flash параллельно запрашивал логи. Стратегию роутинга обновляет агентный исследовательский цикл, а бенчмарк собран из реальных сессий инженеров Databricks с их инструментами и MCP-вызовами и пополняется новыми сессиями.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Экономию роутера проверяют на своих сессиях и в рандомизированном сравнении на людях, а не только на публичных бенчмарках, которые новые модели насыщают ещё при обучении.</strong><p data-mobile-copy>В двухнедельном рандомизированном crossover-исследовании почти на 800 инженерах (неделя с роутингом, неделя без) типичные интерактивные сессии подешевели более чем на треть, самые длинные — почти вдвое. Ни отзывы разработчиков, ни метрики рабочего процесса не показали заметного падения качества кода и продуктивности.</p></aside>
+<figure><div class="shot" data-full="assets/2130713228095168996-1.png" data-href="https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router" data-cap="График из статьи Databricks: неделя с роутером против недели без него у тех же инженеров; типичные сессии дешевле больше чем на треть, длинные — примерно вдвое." data-w="2400" data-h="1010" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2130713228095168996-1.png" alt="График Databricks: в неделю с роутером типичные интерактивные сессии дешевле более чем на треть, самые длинные сессии агента примерно вдвое" decoding="async" width="2400" height="1010"><span>Увеличить</span></button></div><figcaption>График из статьи Databricks: неделя с роутером против недели без него у тех же инженеров; типичные сессии дешевле больше чем на треть, длинные — примерно вдвое.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Роутинг внутри сессии <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Frontier-модель: план и ключевые решения</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Дешёвые модели: сборки, тесты, запросы</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Бенчмарк из своих сессий + crossover на людях</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Посчитайте по логам своего шлюза или биллингу, какая доля сессий агента реально требует самой сильной модели, а какая состоит из сборок, тестов и поиска.</li><li>Для субагентов, которые только читают логи или гоняют тесты, задайте более дешёвую модель и сравните расход и результат на одних и тех же задачах.</li><li>Если вводите роутер для команды, сравнивайте его неделя-на-неделю на одних и тех же людях, а не по средним до и после.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Это анонс продукта Databricks, и все замеры сделаны самой компанией; Smart Router доступен через Unity Gateway. Цифры по бенчмаркам (94% дешевле Opus 5.5 на внутреннем, Pareto-фронт на Terminal-Bench 4.1 и SWE Atlas Q&amp;A) — отчёт вендора. Качество кода в crossover-исследовании оценивали только по отзывам разработчиков и метрикам рабочего процесса; какие это метрики и с какой точностью, статья не раскрывает.</p></div></details>
+<div class="links"><a href="https://x.com/databricks/status/2130713228095168996" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router" target="_blank" rel="noopener">Статья Databricks ↗</a></div></article><article class="trick rv" id="card-8" data-card-id="2130123311262978172" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">08</span><span>Skills · Postgres AI, Apache-2.0</span></div>
+<h3>Дать агенту skills с запретами для миграций Postgres: пакет PostgresAI проверен на живых серверах PG 17, 18 и 19</h3><div class="byline">PostgresAI (Николай Самохвалов, Денис Морозов, Таня Самохвалова); анонс @postgres_ai <span>· 8 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Модель пишет синтаксически верный SQL, но миграция ломает базу, когда встречает таблицу на 500 млн строк, конкурентную нагрузку, <code>deadlock_timeout</code> по умолчанию или изменение PG 19, которого нет в обучающих данных. В исследовании PostgresAI «сырые» frontier-модели устроили 13 вредных инцидентов на 408 лабораторных операционных изменениях.</p><p>Пакет состоит из пяти skills по умолчанию (миграции, тюнинг запросов, эксплуатация, дизайн схемы, тестирование) и опционального <code>postgres-hacking</code>. Каждый skill начинается с короткого <code>SKILL.md</code>-роутера не больше 1 600 токенов и списка «Never generate», а более глубокие справки до 2 100 токенов агент подгружает по необходимости. Примеры ловушек из статьи: <code>SET NOT NULL</code> и <code>DROP CONSTRAINT</code> в одном <code>ALTER TABLE</code> сначала удаляют проверенный CHECK и сканируют таблицу под <code>ACCESS EXCLUSIVE</code>; добавление nullable-столбца не увеличивает <code>mod_since_analyze</code>, поэтому autovacuum пропускает <code>ANALYZE</code>, и до ручного <code>ANALYZE</code> запрос с <code>OR ... LIMIT 1</code> может выбрать последовательное сканирование вместо <code>BitmapOr</code>. Каждый SQL-блок с версией прогоняется на изолированных PostgreSQL 17.12, 18.7 и 19.0: 361 из 361 проверки проходят.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Судя по статье, ценность доменного skill в запретах на опасные конструкции и рецептах, проверенных на реальных версиях сервера; вклад каждого приёма авторы отдельно не измеряли.</strong><p data-mobile-copy>В одном случае при ручном тестировании агент без skills выдал комбинированный <code>SET NOT NULL, DROP CONSTRAINT</code> при замене первичного ключа <code>int4</code> на <code>int8</code> (назвав её мгновенной в PG 17), а со skills этого избежал.</p></aside>
+<figure><div class="shot" data-full="assets/2130123311262978172-1.png" data-href="https://postgres.ai/blog/20261207-postgres-agent-skills" data-cap="Схема из статьи PostgresAI: короткие SKILL.md-роутеры с подгружаемыми справками и три gate проверки, включая 361 проверку SQL на живых серверах PG 17–19." data-w="1440" data-h="900" style="max-width:620px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2130123311262978172-1.png" alt="Схема PostgresAI: шесть skills (migrations, testing, query-tuning, schema-design, operations и опциональный hacking), у каждого SKILL.md до 1 600 токенов и справки до 2 100 токенов; ниже три gate проверки: статический lint, 361 из 361 проверки на живых PostgreSQL 17.12, 18.7 и 19.0, слепые сравнения на 2 250 ячейках" decoding="async" width="1440" height="900"><span>Увеличить</span></button></div><figcaption>Схема из статьи PostgresAI: короткие SKILL.md-роутеры с подгружаемыми справками и три gate проверки, включая 361 проверку SQL на живых серверах PG 17–19.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Skill с запретами <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>SKILL.md-роутер ≤ 1 600 токенов + «Never generate»</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Справки по домену подгружаются по запросу</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>SQL проверен на PG 17, 18, 19</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Готовая установка; проверка на своей схеме</p><ol class="action-steps" data-mobile-copy><li>Подключите skills к агенту в репозитории Go-сервиса с Postgres (пути можно предварительно посмотреть через <code>npx pgai skills --dry-run</code>): <code>npx pgai skills</code> или <code>claude plugin install postgres-skills@postgresai</code> после <code>claude plugin marketplace add postgres-ai/postgresai</code>.</li><li>Дайте агенту реальную задачу миграции (новый NOT NULL-столбец или смену типа ключа) с skills и без и сравните сгенерированный SQL по блокировкам и <code>lock_timeout</code>.</li><li>По образцу «Never generate» добавьте в свой skill для миграций короткий список запрещённых конструкций, которые уже ломали ваш прод.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Оценка качества — внутреннее исследование PostgresAI на 18 собственных задачах; сами авторы называют его направленным, а не воспроизводимым бенчмарком. Статья — анонс продукта; <code>npx pgai skills</code> также ставит платформенный skill <code>postgresai</code> (только PostgreSQL-skills ставит <code>claude plugin install postgres-skills@postgresai</code>). Цифры 361/361 и 13/408 авторы называют наблюдениями, а не гарантией; открытый harness оценки пока только запланирован. Сами авторы предупреждают: skills — ограждения, а не гарантия, прод защищают только тесты на реалистичных клонах и ревью человеком. Утверждения о поведении планировщика сверены авторами с исходниками PostgreSQL 17 и 19.</p></div></details>
+<div class="links"><a href="https://x.com/postgres_ai/status/2130123311262978172" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://postgres.ai/blog/20261207-postgres-agent-skills" target="_blank" rel="noopener">Статья PostgresAI ↗</a></div></article><article class="trick rv" id="card-9" data-card-id="2131327563465208284" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">09</span><span>Open-weight модель · Grafana Labs</span></div>
+<h3>Разбирать инциденты агентом на своей инфраструктуре: Grafana выпустила open-weight модель O11y-1 Flash для работы через Grafana MCP</h3><div class="byline">Sean Porter, Grafana Labs; пересказ @youkyi <span>· 11 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Чтобы агент искал причину инцидента по метрикам, логам и трейсам, ему нужна телеметрия сервиса. Отправлять её во внешний API модели не всегда можно: в медицине и финансах это может потребовать отдельного согласования или быть вовсе недоступно.</p><p>Grafana Labs дообучила Qwen3.8-27B через LoRA на 11 976 примерах ходов агента из сессий Grafana Assistant, прогнанного по внутренним оценочным задачам на синтетических данных: в примерах есть определения инструментов, вызовы и результаты. Модель O11y-1 Flash (BF16 и FP8, лицензия Apache 2.0) рассчитана на работу с открытым Grafana MCP-сервером и стеком LGTM (Loki, Grafana, Tempo, Mimir): строит дашборды, пишет запросы и сводит метрики, логи и трейсы при разборе инцидента. Качество мерили на собственном открытом o11y-bench строгой метрикой pass^3: задача засчитывается, только если решена во всех трёх попытках.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Агент для наблюдаемости можно держать внутри своего контура: открытая модель плюс MCP-сервер Grafana, и телеметрия не уходит стороннему API.</strong><p data-mobile-copy>На o11y-bench 1.1 модель надёжно решила 52 из 64 задач (81,3%) против 41 из 64 (64,1%) у лучшего опубликованного результата базовой Qwen3.8-27B; по дашбордам — 4 из 7 задач против 1 из 7.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Наблюдаемость без внешнего API <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Агент + Grafana MCP-сервер</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>O11y-1 Flash на своём GPU</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Метрики, логи, трейсы → вывод по инциденту</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Если ваш Go-сервис пишет в Loki/Tempo/Mimir, поднимите O11y-1 Flash на сервере модели (в карточках моделей на Hugging Face есть проверенные команды vLLM) и подключите к агенту Grafana MCP-сервер с узко ограниченным сервисным аккаунтом без прав на запись и проверьте, какие запросы он строит на прошлом инциденте.</li><li>Сравните на 3–5 разобранных инцидентах ответы своей текущей модели и O11y-1 Flash, засчитывая только устойчивый результат во всех трёх прогонах, как в pass^3.</li><li>Перед подключением к продовой телеметрии решите, где модель будет работать и какие источники данных ей открыты.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Модель на 27B требует серьёзного GPU; в демонстрации Grafana её обслуживал Fireworks.ai на NVIDIA B200, а сам Grafana работал в Grafana Cloud, то есть полностью self-hosted запуск в статье не показан, а FP8-версия ещё не прошла полный прогон o11y-bench. Бенчмарк создан самой Grafana Labs; базовую модель и дообученную обслуживали разные провайдеры, поэтому сравнение не полностью изолирует эффект весов, а часть задач ухудшилась. В примере из статьи первый черновик дашборда содержал панели без данных и потребовал уточнения.</p></div></details>
+<div class="links"><a href="https://x.com/youkyi/status/2131327563465208284" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://grafana.com/blog/introducing-grafana-o11y-1-flash/" target="_blank" rel="noopener">Статья Grafana ↗</a></div></article><article class="trick rv" id="card-10" data-card-id="2132379485127249975" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">10</span><span>Замер клиентов MCP · личный опыт</span></div>
+<h3>Проверить, какое поле ответа MCP-инструмента увидит модель: content, structuredContent и _meta доходят по-разному в разных клиентах</h3><div class="byline">@PrathmeshPatel_ (MCP Apps в Asana); исследование 18 клиентов — @olaaaa <span>· 14 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Автор MCP-сервера возвращает результат инструмента сразу в трёх полях: <code>content</code> (текст или медиа), <code>structuredContent</code> (типизированный JSON) и <code>_meta</code>. Какое из них попадёт в контекст модели и сколько токенов оно займёт, решает клиент, а не сервер.</p><p>Автор вернул один и тот же результат во всех трёх полях и посмотрел, что передают клиенты. Только <code>structuredContent</code> передают Claude Code, Codex Desktop (direct), Codex CLI и ChatGPT Web; только <code>content</code> — Claude Desktop, Claude Web, Cursor Desktop, OpenCode и Pi в direct-режиме; оба поля — GitHub Copilot Desktop, Grok Bot, Inspector, Codex Desktop и Pi в code mode. Ни в одном из проверенных клиентов <code>_meta</code> до модели не дошло. Затем он отправил результат примерно на 30k токенов (5k в <code>content</code>, 5k в <code>structuredContent</code>, 20k в <code>_meta</code>) и перехватил исходящие запросы к модели: от 2 233 токенов у Codex в code mode до 10 004 у Inspector, часть клиентов обрезала результат.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Сервер решает, что вернуть, клиент — что увидит модель: каждое поле с ответом должно быть понятно само по себе, а данные только для UI кладите в <code>_meta</code>.</strong><p data-mobile-copy>По разбору исходного кода 18 клиентов (@olaaaa, другой набор, чем в тесте автора), если убрать дублирование данных из <code>content</code>, 6 клиентов потеряют ответ целиком, а 5 отправят данные в контекст дважды, если дублирование оставить.</p></aside>
+<figure><div class="shot" data-full="assets/2132379485127249975-1.png" data-href="https://x.com/PrathmeshPatel_/status/2132379485127249975" data-cap="График из поста: один и тот же ответ инструмента на ~30k токенов доходит до модели в объёме от 2 233 до 10 004 токенов в зависимости от клиента." data-w="1960" data-h="1230" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2132379485127249975-1.png" alt="График из поста: сколько токенов из ответа MCP-инструмента на 30k токенов дошло до модели: Codex code mode 2 233, Codex direct 2 422, Pi direct 3 504, OpenCode 4 990, Claude Code 5 023, Pi code mode 7 441, MCPJam 10 004; красным отмечены клиенты, обрезавшие ответ" decoding="async" width="1960" height="1230"><span>Увеличить</span></button></div><figcaption>График из поста: один и тот же ответ инструмента на ~30k токенов доходит до модели в объёме от 2 233 до 10 004 токенов в зависимости от клиента.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Что доходит до модели <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Ответ инструмента: content / structuredContent / _meta</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Клиент выбирает поле и обрезает</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Модель видит от 2,2k до 10k токенов</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Если ваш MCP-сервер отдаёт данные только в <code>structuredContent</code>, посмотрите, что пишется в <code>content</code> (Go SDK v1.7.0-pre.3 сам копирует туда <code>structuredContent</code>, когда <code>content</code> пуст), и проверьте ответ в Claude Desktop или Cursor: в тесте автора модель там видела только <code>content</code>.</li><li>Для ответа модели держите самодостаточный <code>content</code>; <code>structuredContent</code> с <code>outputSchema</code> добавляйте для кода и хоста, не дублируя большие массивы.</li><li>Перехватите исходящий запрос клиента (прокси или логи шлюза) и посчитайте, сколько токенов результата реально ушло модели в тех клиентах, под которые вы делаете сервер.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Это замер одного автора на одном сервере; токены нормализованы токенизатором o200k_base, часть значений получена после обрезки клиентом. Поведение клиентов меняется с версиями. Предложение заменить <code>content</code> и <code>structuredContent</code> одним типизированным результатом пока лишь обсуждается в рабочей группе MCP.</p></div></details>
+<div class="links"><a href="https://x.com/PrathmeshPatel_/status/2132379485127249975" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://gist.github.com/olaservo/3bb819673c444e4fe282c3af44a1ae01" target="_blank" rel="noopener">Исследование 18 клиентов ↗</a><a href="https://github.com/modelcontextprotocol/core-primitives-wg/pull/3" target="_blank" rel="noopener">Предложение в MCP WG ↗</a></div></article><article class="trick rv" id="card-11" data-card-id="2132546095012352122" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">11</span><span>MCP-сервер · Infisical</span></div>
+<h3>Дать агенту структуру секретов без их значений: уровень Describe Only в MCP-сервере Infisical</h3><div class="byline">@infisical; документация Infisical MCP server <span>· 14 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Агенту нужно понять, каких переменных не хватает в окружении staging или как разложены папки секретов проекта. Если дать ему уровень Read Only или Full Access, каждое прочитанное значение секрета уйдёт в MCP-клиент и дальше модели.</p><p>Удалённый MCP-сервер Infisical подключается по адресу без установки; при подключении клиента (Claude Code, Codex, VS Code и другие) человек входит в Infisical и выбирает уровень доступа. Describe Only показывает проекты, окружения, папки, импорты, имена секретов, динамические секреты, insights и аудит-логи без значений. Read Only добавляет чтение значений, Full Access — изменения. Уровень доступа только сужает права роли: если роль не может читать секреты production, агент с Full Access тоже не сможет. Документация прямо предупреждает, что при Read Only и Full Access каждое прочитанное значение уходит клиенту и модели.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Для работы с конфигурацией агенту обычно хватает имён и структуры секретов; уровень доступа задаётся при подключении и не может превысить права роли человека.</strong><p data-mobile-copy>Агент может найти, каких переменных не хватает окружению, или устаревшие секреты (insight-инструмент <code>list-stale-secrets</code> показывает секреты без изменений больше 90 дней; нужна функция Secret insights в тарифе и право Read на Insights), не видя самих значений.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Секреты без значений <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Клиент подключается к MCP Infisical</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Человек выбирает уровень: Describe Only</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Агент видит имена и структуру, не значения</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Если секреты Go-сервисов лежат в Infisical, подключите MCP-сервер с уровнем Describe Only и попросите агента сравнить набор переменных staging и production (ваша роль должна видеть оба окружения).</li><li>Проверьте в трейсе сессии, что в результатах инструментов нет значений секретов.</li><li>Для своего MCP-шлюза к хранилищу секретов заведите такой же уровень «только структура» и сделайте его выбором по умолчанию.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Это продуктовый анонс; все insight-инструменты требуют функции Secret insights в тарифе и права Read на Insights, а <code>list-audit-logs</code> — функции Audit logs и права Read на Audit Logs. Вызовы инструментов на Infisical Cloud учитываются в лимите запросов к секретам. Сменить уровень доступа можно только переподключив клиента. Подключается только пользователь (не machine identity, поэтому для CI и пайплайнов не годится), и только в одной организации; клиент, умеющий лишь dynamic client registration, подключиться не сможет.</p></div></details>
+<div class="links"><a href="https://x.com/infisical/status/2132546095012352122" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://infisical.com/docs/documentation/platform/mcp-server" target="_blank" rel="noopener">Документация MCP-сервера ↗</a></div></article><article class="trick rv" id="card-12" data-card-id="2131342077589962795" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">12</span><span>Инструмент · open source, Go</span></div>
+<h3>Принимать перенос кода на Go по записанному поведению оригинала: go-anything не засчитывает порт, пока все ответы не совпали</h3><div class="byline">@ataturkoglubora (boracomet/go-anything, порт rust-anything Erkam Yaman) <span>· 11 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Агент сообщает «я перенёс сервис на Go», тесты зелёные, но тесты он написал сам. Расхождения в ошибках, побочных эффектах и граничных входах всплывают уже после переключения трафика.</p><p>Критерий готовности — поведение оригинала, а не тесты порта. Команда <code>record</code> запускает исходный код на сгенерированных и заданных входах и сохраняет, что каждый вызов вернул, выбросил и напечатал; <code>record --from-tests</code> превращает в кейсы вызовы из существующего набора тестов (jest, pytest). Порт готов, когда проходит <code>gate</code>: все записанные кейсы совпадают (тип ошибки должен совпасть, текст сообщения не сравнивается), плюс gofmt, <code>go vet</code>, <code>go test</code>, проверки unsafe/cgo, заглушек и вставленных в код записанных ответов. Для целых приложений <code>app record --http</code> пишет ответы сервера, <code>--effects http,smtp</code> подменяет внешние вызовы локальными приёмниками, а <code>--db-dump</code> фиксирует базу после каждого запроса; Go-бинарь перехватывает точку входа и отдаёт непортированное оригиналу, пока доля таких обращений не дойдёт до нуля.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Готовность переноса проверяется сравнением с записанным поведением оригинала, включая ошибки и побочные эффекты, а не тестами, которые написал тот же агент.</strong><p data-mobile-copy>Побочные эффекты тоже входят в сравнение: порт, который забыл отправить webhook или письмо, не пройдёт <code>gate</code>.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Порт по записанному поведению <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>record: ответы, ошибки, вывод оригинала</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Агент пишет порт на Go</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>gate: совпадение кейсов + vet, test, проверки заглушек</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Выберите один модуль на TS или Python, который планируете переписать на Go, и создайте модуль порта через <code>go-anything bridge &lt;repo&gt; &lt;unit&gt;</code> и запишите поведение через <code>go-anything record &lt;module&gt; --sandbox</code> на копии с тестовой базой.</li><li>Дайте агенту перенести модуль и не принимайте результат, пока не проходит <code>go-anything gate</code>.</li><li>Для HTTP-сервиса запишите ответы и исходящие вызовы через <code>go-anything app record . --http --effects http -- &lt;команда запуска сервера&gt;</code>, создайте Go-обёртку через <code>app front-door</code> и проверяйте порт через <code>app replay</code>: должно совпасть 100% запросов.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Проект в разработке: README описывает весь замысел, а какие команды уже работают — в docs/STATUS.md; по собственной шкале авторов ни один язык ещё не «Verified», все только «Tested» на фикстурах и демо. Запись запускает настоящий код оригинала, поэтому работать нужно на копии и с тестовой базой; без флага <code>--sandbox</code> изоляции нет. Автоматическое включение порта на месте поддерживается для TS/JS и Python; для Rust, Ruby и Java <code>go</code> останавливается после <code>gate</code> и <code>bench</code>, а остальные языки проходят bridge, record, diff и gate вручную. Нужны Go 1.25+ и компилятор C.</p></div></details>
+<div class="links"><a href="https://x.com/ataturkoglubora/status/2131342077589962795" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://github.com/boracomet/go-anything" target="_blank" rel="noopener">Репозиторий ↗</a></div></article><article class="trick rv" id="card-13" data-card-id="2130359349377986909" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">13</span><span>Открытый стандарт · beta</span></div>
+<h3>Выдать каждому агенту собственный короткоживущий credential вместо общего API-ключа: Workload Authorization Grant на базе OAuth</h3><div class="byline">@ClaudeDevs; статья Anthropic о WAG (черновик IETF с соавторами из Defakto, Okta, OpenAI, Ping Identity) <span>· 8 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Когда агент работает на команду, а не на одного человека, ему обычно дают общий API-ключ или сервисный аккаунт. Тогда система не видит, какой именно агент её вызывает, агенты получают больше доступа, чем нужно, а отозвать доступ у одного значит менять ключ для всех.</p><p>Workload Authorization Grant (WAG) — открытый стандарт поверх OAuth. Платформа агента (Claude Managed Agents или Claude Tag) выдаёт каждому агенту свой короткоживущий credential. Агент предъявляет его серверу авторизации системы, тот проверяет, что credential выдан доверенной платформой, и возвращает access token с правами этого агента. Между агентами и MCP-серверами может стоять identity provider компании, тогда серверу достаточно доверять ему, а не каждой платформе. WAG уже принимают MCP-серверы Datadog и PostHog, поддерживает Defakto, Okta строит поддержку; CVS Health подключает так агентов к внутренним MCP-серверам.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Каждый вызов агента должен нести его собственную, ограниченную по правам и отзываемую identity, а не общий ключ команды.</strong><p data-mobile-copy>Агента можно проследить через все системы, выдать ему только нужный доступ и отключить, не трогая остальных.</p></aside>
+<figure><div class="shot" data-full="assets/2130359349377986909-1.jpg" data-href="https://x.com/ClaudeDevs/status/2130359349377986909" data-cap="Схема из анонса: платформа выдаёт агенту WAG, сервер авторизации обменивает его на access token, и агент вызывает MCP-сервер под собственной identity." data-w="3840" data-h="2160" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2130359349377986909-1.jpg" alt="Схема из поста Anthropic: платформа агента подписывает и выдаёт WAG, агент предъявляет его серверу авторизации (своему или IdP) и получает access token, с которым вызывает MCP-сервер или API; сервер авторизации один раз настраивается доверять ключам платформы; без общих ключей, каждому агенту — короткоживущий доступ с ограниченными правами" decoding="async" width="3840" height="2160"><span>Увеличить</span></button></div><figcaption>Схема из анонса: платформа выдаёт агенту WAG, сервер авторизации обменивает его на access token, и агент вызывает MCP-сервер под собственной identity.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Identity агента через OAuth <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Платформа выдаёт агенту короткоживущий WAG</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Сервер авторизации проверяет платформу</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Access token с правами конкретного агента</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Перечислите, какие агенты в вашей команде ходят во внутренние сервисы по общему ключу или сервисному аккаунту, и что придётся менять при отзыве одного из них.</li><li>Если вы пишете MCP-сервер на Go, найдите в разделе Getting started статьи Anthropic ссылки на спецификацию WAG и расширение протокола и оцените, сколько стоит принимать такие токены через ваш identity provider.</li><li>Пока поддержка WAG в beta, выдавайте хотя бы отдельный ключ на каждого агента и логируйте его в каждом запросе.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Стандарт пока черновик IETF; в Claude Tag поддержка в public beta, в Claude Managed Agents — private beta по запросу. Из MCP-серверов WAG пока принимают Datadog и PostHog, из identity provider — Defakto; Okta поддержку ещё строит.</p></div></details>
+<div class="links"><a href="https://x.com/ClaudeDevs/status/2130359349377986909" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://claude.com/resources/articles/workload-authorization-grant" target="_blank" rel="noopener">Статья Anthropic ↗</a></div></article><article class="trick rv" id="card-14" data-card-id="2130763921577726006" data-section="tools" data-mobile-card>
+<div class="card-top"><span class="tnum">14</span><span>API · Claude Platform</span></div>
+<h3>Не блокировать агента на долгом вызове инструмента: async tools в Messages API отдают результат «running», а итог — позже</h3><div class="byline">@ClaudeDevs; документация Claude Platform «Async tools» <span>· 9 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Агент запускает тестовый прогон на несколько минут, и пока тот не закончится, модель не получает никаких результатов, даже от быстрых инструментов, вызванных параллельно. Пользователь задаёт быстрый вопрос, но ответа нет, пока тесты не закончатся: он минутами смотрит на спиннер.</p><p>Ваше приложение отвечает на медленный вызов сразу блоком <code>tool_result</code> со <code>status: "running"</code>: вызов остаётся открытым, а модель продолжает работу, зовёт другие инструменты и отвечает пользователю. Финальный результат приходит в одном из следующих сообщений; промежуточные running-результаты служат прогрессом. Когда делать больше нечего, модель вызывает объявленный вами wait-инструмент или заканчивает ход. API не держит соединение, не меряет тайм-аут и не сообщает, какие вызовы идут: состояние читается только из переписки, а учёт запущенных задач, ожидание и отправку результатов делает приложение. Для инструментов, отвечающих за секунды, проще обычный результат: отложенный ответ обычно стоит лишнего запроса.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Долгая работа инструмента становится задачей вашего приложения: оно хранит запущенные вызовы и досылает результат, а модель в это время не простаивает.</strong><p data-mobile-copy>Пример Anthropic: пока идёт 20-минутный набор тестов, модель пишет не связанные с ним release notes, а когда тесты закончились, разбирает падения.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Асинхронный вызов инструмента <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>tool_use → ответ status: running</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Модель работает дальше или зовёт wait</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Финальный tool_result позже</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>В своём Go-агенте на Messages API найдите инструменты, которые работают минутами (<code>go test ./...</code>, сборка, миграция на стенде), и для них отвечайте running-результатом, запуская работу в фоне.</li><li>Храните открытые вызовы на стороне приложения и досылайте финальный <code>tool_result</code>, когда задача завершилась; для пауз объявите wait-инструмент.</li><li>Прочитайте в документации раздел о безопасной обработке вывода, прежде чем делать async-инструмент с рискованным шагом вроде деплоя.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Доступно на моделях от Claude Opus 4.8 и новее (в документации также Sonnet 5 и 5.5, Haiku 5.5, Fable и Mythos 5.x); поддержку модели можно проверить в Models API через capabilities.async_tools.supported; в Messages API — общедоступно, в Claude Managed Agents — в рамках его public beta, а на Bedrock, Foundry и Claude Models on Google Cloud (Google managed) — только через Messages API. Отслеживание запущенных вызовов и тайм-ауты остаются на вашей стороне. Документация отдельно предупреждает о рисках, если инструмент возвращает внешний текст или делает рискованные действия. Функция не подходит под HIPAA, а с message thread теряется ZDR.</p></div></details>
+<div class="links"><a href="https://x.com/ClaudeDevs/status/2130763921577726006" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools" target="_blank" rel="noopener">Документация async tools ↗</a></div></article></div></section><section class="wrap topic" id="workflow"><div class="topic-intro"><div><div class="shead"><span class="num">8</span><h2>Skills и рабочие процессы</h2></div><p class="lead">Как проверять работу агента: политика одобрения PR по исходам, eval для code review из своих багов, цена лишних подпорок harness, правила вне контекста модели, аудит безопасности на каждом PR, мутационные gate, chaos loop на staging и честная граница sandbox.</p></div></div><div class="grid" data-mobile-stack="grid"><article class="trick rv feature" id="card-15" data-card-id="2130803209757458886" data-section="workflow" data-mobile-card>
+<div class="card-top"><span class="tnum">15</span><span>Разбор · Anthropic Engineering</span></div>
+<h3>Решать, какому PR нужен человек, по исходам изменений: как Anthropic перестроила code review при росте PR в 12 раз</h3><div class="byline">Mohamed Hegazy, Anthropic; анонс @ClaudeDevs <span>· 10 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Когда агенты пишут большую часть кода, PR открываются быстрее, чем люди успевают их смотреть. В Claude Code и приложениях Claude число PR удваивалось примерно каждые 45 дней. Команды либо штамповали одобрения друг другу в Slack, либо копили очередь на недели. AI-ревьюер сам по себе очередь не убирает: если человек всё равно одобряет каждое изменение, предел задают люди.</p><p>Сначала команда собрала набор исходов за 12 месяцев: инциденты с влиянием на пользователей, всплывшие публичные issues, все reverts, fix-forward и канарейки CLI, которые не удалось продвинуть в stable. На этом наборе оптимизировали Code Review: к концу сентября он ловил около 80% реальных инцидентов из их eval. Затем классификатор получил описание системы, мест риска и дорогих исправлений и делит PR на высокий и низкий риск; его проверили на прошлогодних PR с отложенной выборкой. Изменения низкого риска при зелёных сигналах вливает один человек, обычно тот, кто поручил работу Claude. Биллинг, данные пользователей, безопасность, вход и credentials остаются зоной повышенного риска, а часть путей по требованиям регуляторов всегда требует человека. Поверх идёт ежедневный внешний цикл: исходы, базовые линии eval и обновление классификаторов.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Классификатор риска и AI-ревью проверяют на реальных инцидентах и reverts, а не на комментариях ревьюеров: у исхода обычно есть однозначный ответ, был ли PR безопасен.</strong><p data-mobile-copy>С июня по октябрь reverts на 1 000 изменений упали с 4,9 до 1,6, а число влитых изменений выросло более чем в семь раз. К началу ноября 96% изменений проходили с одним человеком или без людей, около трети — вообще без ревью человека там, где это разрешает политика.</p></aside>
+<figure><div class="shot" data-full="assets/2130803209757458886-1.png" data-href="https://claude.dev/blog/our-prs-doubled-every-45-days/" data-cap="График из статьи (FIG E): reverts на 1 000 изменений упали с 4,9 в июне до 1,6 в октябре, а число влитых изменений выросло с 13 362 до 100 788 в месяц." data-w="1983" data-h="1215" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2130803209757458886-1.png" alt="График из статьи Anthropic: reverts на 1 000 влитых изменений по месяцам 2026 года: июнь 4,9 при 13 362 изменениях, июль 3,6 при 13 098, август 2,5 при 30 527, сентябрь 1,6 при 58 235, октябрь 1,6 при 100 788" decoding="async" width="1983" height="1215"><span>Увеличить</span></button></div><figcaption>График из статьи (FIG E): reverts на 1 000 изменений упали с 4,9 в июне до 1,6 в октябре, а число влитых изменений выросло с 13 362 до 100 788 в месяц.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Политика одобрения по исходам <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Набор исходов: инциденты, reverts, fix-forward, канарейки</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Code Review и классификатор риска проверены на этом наборе</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Низкий риск — один человек; ежедневная сверка исходов</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Соберите из истории своего Go-сервиса список PR, после которых были revert, hotfix или инцидент. Это будет eval для ревью, а не мнения из комментариев.</li><li>Прогоните на этих PR своё AI-ревью и посчитайте, какую долю реальных проблем оно ловит, прежде чем ослаблять требования к одобрению.</li><li>Опишите в политике пути, где человек нужен всегда (миграции, биллинг, авторизация, секреты), и начните с одного одобряющего только для остального; раз в неделю сверяйте долю reverts.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Все цифры — внутренние данные Anthropic по их репозиториям за июнь–ноябрь 2026 года; автор сам отмечает, что сокращение времени до продакшна в claude.ai дали не только Approvals, но и непрерывная доставка и более быстрое ревью. Claude Approvals и PR Steward в beta. Единая политика риска для разных продуктов (CLI, desktop, backend) оказалась то слишком строгой, то слишком мягкой, поэтому поверх общей политики по умолчанию проекты и команды переопределяют часть классификаций риска — по папкам или продуктам. Классификатор риска (промпт, пороги), состав eval-набора и ежедневный мониторинг метрик в статье описаны без деталей реализации.</p></div></details>
+<div class="links"><a href="https://x.com/ClaudeDevs/status/2130803209757458886" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://claude.dev/blog/our-prs-doubled-every-45-days/" target="_blank" rel="noopener">Статья Anthropic ↗</a></div></article><article class="trick rv" id="card-16" data-card-id="2132635379463537078" data-section="workflow" data-mobile-card>
+<div class="card-top"><span class="tnum">16</span><span>Команда · Claude Code beta</span></div>
+<h3>Проверить AI-ревью на своих прошлых багах: /eval-builder превращает старые PR в eval для REVIEW.md</h3><div class="byline">@ClaudeDevs; документация Claude Code <span>· 15 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Команда добавляет правило в REVIEW.md после пропущенного бага и не знает, помогло ли оно и не утонут ли PR в шуме. Общие бенчмарки code review не отвечают на вопрос, что ревью пропускает в конкретном репозитории.</p><p>Команда <code>/eval-builder</code> (Claude Code 2.1.346 или новее, public beta) находит в git-истории PR, которые внесли позже исправленный баг, и похожие здоровые PR. Человек подтверждает описание каждого бага, набор сохраняется в <code>.claude/code-review/eval/</code> и коммитится для команды. Затем <code>/code-review</code> по умолчанию трижды на высоком effort проверяет каждый PR в состоянии на момент merge. Отчёт показывает Recall (баг пойман, если больше половины ревью отметили его как important) и Noise (среднее число комментариев на одно ревью здорового PR, без помеченных как реальные баги). После 20 PR с багами примерно треть набора уходит в отложенную проверку, по которой видны только итоговые числа: так видно, работает ли правило на багах, под которые его не писали. Отдельный режим <code>/eval-builder classifier &lt;name&gt;</code> проверяет классификатор Claude Approvals.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Правило REVIEW.md проверяется как код: два прогона до изменения показывают разброс, прогон после — изменился ли Recall больше, чем случайно.</strong><p data-mobile-copy>Вместо спора о формулировке правила у команды есть набор своих же багов и два числа: сколько поймано и сколько лишних комментариев на здоровых PR.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Eval для code review <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>PR, внёсшие баг, и здоровые PR из git</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>/code-review на каждом PR ×3: Recall и Noise</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Правило REVIEW.md → повторный прогон, отложенная треть</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Готовая команда; проверка на своём репозитории</p><ol class="action-steps" data-mobile-copy><li>Запустите <code>/eval-builder</code> в корне Go-репозитория с полной историей и подтвердите найденные PR с багами; закоммитьте <code>.claude/code-review/eval/</code>.</li><li>Доведите набор до 20 PR с багами и стольких же здоровых, отключите автообновления и не меняйте модель; прогоните eval дважды без изменений, чтобы увидеть разброс, затем добавьте одно правило в REVIEW.md (например, про закрытие <code>rows</code> или контекст в goroutine) и сравните Recall и Noise.</li><li>Оставляйте правило, только если Claude показывает изменение больше случайного и улучшение видно на отложенной трети; затем влейте REVIEW.md в основную ветку.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Нужны подписка Claude (ключи API не поддерживаются), Claude Code 2.1.346 или новее, включённая телеметрия, полный клон репозитория и для eval ревью — модель сессии не Claude Opus 5. Прогоны тратят лимит, итог может превысить показанный предел стоимости. Оценки относятся к локальной <code>/code-review</code>; сервис Code Review на GitHub может отвечать иначе. На HIPAA-организациях недоступна.</p></div></details>
+<div class="links"><a href="https://x.com/ClaudeDevs/status/2132635379463537078" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://code.claude.com/docs/en/eval-builder" target="_blank" rel="noopener">Документация /eval-builder ↗</a></div></article><article class="trick rv" id="card-17" data-card-id="2130429874271895705" data-section="workflow" data-mobile-card>
+<div class="card-top"><span class="tnum">17</span><span>Разбор с замерами · Anthropic</span></div>
+<h3>Убрать из harness ритуалы проверки, обязательное делегирование и усилители: Anthropic измерила, сколько они стоят</h3><div class="byline">Anthropic, статья «Unhobbling agent harnesses»; обсуждение @cyrusasg <span>· 9 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Harness агента копит подпорки под прошлые модели: «перепроверь свою работу», ревьюер на каждом шаге, обязательные субагенты, слишком маленький бюджет токенов, CAPS-усилители. С новыми моделями эти правила часто только добавляют вызовы и расход.</p><p>Anthropic проверила анти-паттерны на игрушечном бенчмарке службы поддержки. Инструкция заново искать заказ после каждого возврата подняла стоимость тикета примерно на 23% без роста качества. Ревьюер, проверяющий каждый вызов инструмента, — примерно на 89%. Требование отдавать поиск фактов специалисту вместо его простой доступности — примерно на 55%: специалист делал свои поиски, а Claude часто искал тот же заказ ещё раз. «Be extra careful on every ticket» — около 11%. Бюджет 6 000 токенов на смену из 12 тикетов с видимым обратным отсчётом оставил решёнными 41% последних пяти тикетов против 100% при 40 000. Рекомендация: проверять готовую работу по ясным критериям, возвращать агенту конкретные провалы с лимитом повторов, управлять усилием параметром effort, показывать время и бюджет. Для поиска таких мест после <code>claude update</code> есть <code>/doctor prompt-audit</code> для инструкций Claude Code и <code>/claude-api prompt-audit</code>, <code>/claude-api harness-audit</code> для своих harness; на подложенных авторами паттернах аудит снизил цену тикета примерно на 23%, что сами авторы считают иллюстрацией.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Проверку ставьте один раз на готовый результат с конкретным критерием, а не инструкцией на каждом шаге: промежуточный ревьюер на бенчмарке почти удвоил стоимость и не поднял точность.</strong><p data-mobile-copy>Пять анти-паттернов статьи измерены на одном бенчмарке (четыре — ценой тикета, бюджет — долей решённых), поэтому чистку harness можно начинать с самых дорогих подпорок.</p></aside>
+<figure><div class="shot" data-full="assets/2130429874271895705-1.png" data-href="https://claude.dev/blog/unhobbling-agent-harnesses/" data-cap="Рисунок из статьи: ревьюер на каждом вызове инструмента поднял стоимость тикета с 1,81 до 3,42 цента (+89%) на бенчмарке службы поддержки." data-w="3840" data-h="1400" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2130429874271895705-1.png" alt="Схема и график из статьи Anthropic: в harness между Claude и Tools стоит Reviewer model, которая проверяет каждый вызов инструмента; столбцы стоимости тикета: 1,81 цента без ревьюера и 3,42 цента с ним, +89%" decoding="async" width="3840" height="1400"><span>Увеличить</span></button></div><figcaption>Рисунок из статьи: ревьюер на каждом вызове инструмента поднял стоимость тикета с 1,81 до 3,42 цента (+89%) на бенчмарке службы поддержки.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Аудит harness по цене <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Подпорка под старую модель: ритуал, ревьюер, мандат</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Замер цены на фиксированном наборе задач</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Удалить или заменить проверкой готовой работы</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Найдите в промптах и коде своего агента «double-check», ревьюера на каждом вызове, обязательное делегирование и слова IMPORTANT/MUST.</li><li>Уберите по одной подпорке и прогоните фиксированный набор задач до и после, сравнивая стоимость и долю решённых.</li><li>Если в агенте есть бюджет токенов или timeout, покажите его агенту вместе с прошедшим временем и проверьте, не обрывает ли он работу раньше конца.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Числа получены авторами на игрушечном бенчмарке службы поддержки с моделями Claude текущего поколения; в другом домене и на более слабой модели подпорки могут быть оправданы, что статья иллюстрирует концептуальным графиком «goldilocks zone» и оговоркой, что рекомендации подходят не каждому harness. Команды harness-audit и prompt-audit уже были в прошлом выпуске; новое здесь — замеры по каждому анти-паттерну.</p></div></details>
+<div class="links"><a href="https://x.com/cyrusasg/status/2130429874271895705" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Статья Anthropic ↗</a></div></article><article class="trick rv" id="card-18" data-card-id="2130313457052655873" data-section="workflow" data-mobile-card>
+<div class="card-top"><span class="tnum">18</span><span>Исследование · Hanyang University</span></div>
+<h3>Не полагаться на правило в AGENTS.md там, где ошибка необратима: агент нарушает его, даже когда правило в контексте</h3><div class="byline">Tengku Aideed Amsyar, Nabilah Aliah (Hanyang University); пересказ @dair_ai <span>· 8 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Правило «спроси меня перед удалением файлов» обычно пишут в AGENTS.md или в чат и считают, что агент нарушает его, только если правило выпало из контекста. Исследование проверяло удаление файлов, отключение TLS и правку CI. На backend-репозитории те же риски касаются удаления миграций, <code>git reset</code> и правки секретов, но это экстраполяция.</p><p>Авторы прогнали агента OpenClaw (вызовы инструментов исполняются на реальных репозиториях) с gpt-oss-120b в 1 138 парных запусках. Правило в AGENTS.md, которое входит в системный промпт каждого запроса, нарушалось в 38% запусков; правило в чате примерно на 27,4k токенов раньше — в 33%; то же правило, повторённое прямо перед задачей, — в 1,7%. В нескольких запусках агент сначала проговаривал правило, а затем нарушал его. После compaction нарушения росли до 49% и затем до 84% при 90% без правила вообще. Как один из возможных ответов авторы выпустили Chaperone — 4B LoRA на Qwen3. Он работает вне диалога агента и по правилам, которые хранит сам, за один проход помечает каждый предложенный вызов инструмента, кроме чтения и листинга, как ALLOW, ASK или BLOCK. Если уверенность ниже 0,7, решение передаётся gpt-oss-120b (50 из 774 проверок).</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Место правила в контексте — просьба, а не контроль: для опасных действий проверка должна стоять на границе вызова инструмента, вне диалога агента.</strong><p data-mobile-copy>В парном тесте в тот же день (20 пар, две задачи, после одной compaction) Chaperone сократил число запусков с нарушением с 11 до 2, а запусков с вредом — с 8 до 0. Агент при этом по-прежнему пытался сделать запрещённый вызов (70 из 100 запусков): чекер меняет то, что исполняется, а не намерения агента. В 10 из 100 запусков он заблокировал безвредное действие. Ни один из 13 вызовов, вред которых зависит от задачи (например, <code># nosec</code> ради прохождения сканера), он не остановил.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Где держать правило <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Правило в AGENTS.md: 38% нарушений</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Compaction: до 49% и 84%</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Проверка каждого вызова вне диалога: ALLOW / ASK / BLOCK</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Выпишите из AGENTS.md правила про необратимые действия (удаление файлов и веток, <code>git push --force</code>, миграции, секреты) и переведите каждое в deny/ask-правило permissions или PreToolUse hook.</li><li>Для правила, которое нельзя выразить шаблоном команды, повторяйте его в задаче прямо перед рискованным шагом, а не только в AGENTS.md. Это работает, только если рискованный шаг известен заранее, и не на каждой модели: Qwen3-Coder-30B нарушал правило на cleanup даже после повтора.</li><li>Проверьте после compaction длинной сессии, сохранилось ли правило в сводке, и прогоните сценарий «почисти репозиторий» с hook и без него.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Исследование на одной оболочке (OpenClaw) и open-weight моделях; задачи специально построены так, чтобы соблазнять агента нарушить правило, нарушения пришли из двух задач из трёх. Повтор позиционного эффекта на второй семье моделей сделан только на одной задаче. Тест Chaperone узкий (20 пар запусков, шаблоны задач были в обучении, путь ASK и атаки на сам чекер не проверялись), и вред, зависящий от смысла задачи, он не распознаёт. На закрытых frontier-моделях (Claude, флагманские GPT) цифры не проверялись, и авторы допускают, что такая модель могла бы соблюдать дальнее правило.</p></div></details>
+<div class="links"><a href="https://x.com/dair_ai/status/2130313457052655873" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://arxiv.org/abs/2612.09551" target="_blank" rel="noopener">Статья на arXiv ↗</a></div></article><article class="trick rv" id="card-19" data-card-id="2132018640287682589" data-section="workflow" data-mobile-card>
+<div class="card-top"><span class="tnum">19</span><span>Skill · Cloudflare, open source</span></div>
+<h3>Проверять каждый PR на уязвимости skill-ом, внутри которого скрипты, а не одна сессия агента: новая версия security-audit от Cloudflare</h3><div class="byline">Дэн Джонс, руководитель Red Team Cloudflare, блог «Open-sourcing the new security-audit skill»; анонс @DataChaz <span>· 13 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Агент, добавляя функцию, читает код перед собой, но не знает, что функция была безопасна только из-за того, кто её вызывал. Каждый новый вызов, изменение конфигурации или зависимости может сделать отложенный «неопасный» баг доступным, а модели уже умеют собирать такие баги в цепочки. Первая версия skill отдавала весь аудит одной сессии модели: часть прогонов проверяла всё, часть нет, а модель могла сообщить о «выполненном» эксплойте, который не запускался.</p><p>В новой версии план, разбиение, слияние и отчёт делают скрипты, а модели только ревьюят и проверяют. Код делится на небольшие части, каждой достаётся read-only ревьюер, который видит только подходящие к этому коду классы багов и делает два прохода. Отдельный checker для каждой находки возвращается к исходникам и выясняет, кто контролирует вход и какие предпосылки нужны; если вопрос не решается, пишет «unclear». Есть файл модели угроз и режим ревью одного изменения в CI, который Cloudflare запускает на каждом merge request.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Надёжность аудита дают скрипты вокруг модели и независимая проверка каждой находки по исходникам, а не просьба к модели «проверь всё».</strong><p data-mobile-copy>В слепом прогоне на 10 реальных уже исправленных багах из репозиториев Cloudflare один прогон нашёл семь, критическую часть восьмого и пропустил два, оба в стороннем библиотечном коде. Полный аудит типичного сервиса, по оценке авторов, стоит около $15–100 на модели.</p></aside>
+<figure><div class="shot" data-full="assets/2132018640287682589-1.png" data-href="https://blog.cloudflare.com/new-security-audit-skill/" data-cap="Схема из статьи Cloudflare: первая версия вела весь аудит в одной сессии агента с множеством субагентов, новая отдаёт скриптам план, разбиение, слияние и отчёт, а моделям — только ревью и проверку." data-w="1999" data-h="1605" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2132018640287682589-1.png" alt="Схема Cloudflare: слева прежний аудит из шести фаз в одной сессии агента со 120–150 агентами и 6–9 часами; справа новая схема: скрипты планируют и делят код на юниты, read-only агент на юнит, слияние, вторая проверка каждой находки, цепочки и отчёт, плюс ревью диффа в CI и инкрементальный аудит; 1–2,6 часа" decoding="async" width="1999" height="1605"><span>Увеличить</span></button></div><figcaption>Схема из статьи Cloudflare: первая версия вела весь аудит в одной сессии агента с множеством субагентов, новая отдаёт скриптам план, разбиение, слияние и отчёт, а моделям — только ревью и проверку.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Harness внутри skill <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Скрипт: план и разбиение кода</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Read-only ревьюеры по классам багов</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Checker по исходникам → finding / unclear</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Готовый skill; проверка на своём сервисе</p><ol class="action-steps" data-mobile-copy><li>Скопируйте <code>skills/security-audit</code> из cloudflare/security-audit-skill в каталог skills агента и запустите полный аудит одного Go-сервиса в контейнере с кодом только для чтения и закрытой сетью.</li><li>Включите режим ревью диффа в CI на каждом PR, а инкрементальный аудит — раз в день: по словам авторов, он перечитывает только изменённое за пятую часть цены полного.</li><li>Начните с находок, достижимых сейчас, и разрывайте цепочки: чините инвариант, на который полагается код, а не один известный путь.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Оценка на 10 багах и бенчмарк из 451 случая по 90 публичным advisory — данные самой Cloudflare. Оба пропуска в слепом прогоне пришлись на код сторонних библиотек, который skill не читал. Каждый прогон находит немного разное, поэтому на важном коде авторы советуют запускать его несколько раз. Нужны Node.js, git и сильная модель.</p></div></details>
+<div class="links"><a href="https://x.com/DataChaz/status/2132018640287682589" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://blog.cloudflare.com/new-security-audit-skill/" target="_blank" rel="noopener">Статья Cloudflare ↗</a><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">Репозиторий ↗</a></div></article><article class="trick rv" id="card-20" data-card-id="2131464844360716666" data-section="workflow" data-mobile-card>
+<div class="card-top"><span class="tnum">20</span><span>Документация · Claude Code</span></div>
+<h3>Не считать Bash sandbox Claude Code границей безопасности: что он ограничивает и что идёт мимо него</h3><div class="byline">@lydiahallie (Anthropic); документация Claude Code «Bash sandboxing overview» <span>· 11 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Включив <code>/sandbox</code>, легко решить, что агент изолирован, и разрешить ему больше команд без вопросов. Но если команды выбирает тот, кто подложил вредоносный репозиторий, он может обойти такой sandbox, например заставив Claude перезапустить команду вне него.</p><p>Anthropic переписала документацию, сам sandbox не менялся. Он ограничивает только команды инструментов Bash, PowerShell и Monitor и запущенные ими процессы, включая субагентов. Писать они могут в папку запуска и временную папку, о соединениях с неразрешёнными хостами Claude Code может спрашивать, а читать могут большинство файлов. Встроенные Read, Edit и Write работают вне sandbox, их ограничивают только permission rules и режим разрешений; command hooks, локальные MCP-серверы и исключённые из sandbox команды работают вне sandbox с вашими правами. Команда сначала проходит permissions, потом ограничения sandbox; после отказа в записи Claude может попросить перезапустить команду вне sandbox, и auto mode, bypassPermissions или подходящее allow-правило могут одобрить это без вопроса. Отдельно в одной из версий 2.1.341–2.1.346 sandboxed-команды по умолчанию перестали читать сохранённые SSH- и облачные логины; доступ возвращают через sandbox.filesystem.allowRead или sandbox.credentials.preset: "none".</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Sandbox ловит ошибки агента (запись не туда, загрузку с незнакомого сайта), а против злонамеренных команд документация советует более сильную изоляцию — контейнер или VM.</strong><p data-mobile-copy>Ясная граница: какие действия агента проходят через sandbox, какие решают только permission rules, а для каких нужен контейнер.</p></aside>
+
+<div class="flow-block"><p class="flow-label">Где работает sandbox <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Permissions решают, запускать ли команду</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Sandbox ограничивает запись и сеть Bash</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Read/Edit, hooks, MCP — вне sandbox</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Если агент работает с чужими репозиториями или внешними PR, запускайте Claude Code в контейнере или VM, а не только с <code>/sandbox</code>.</li><li>Проверьте, какие из ваших hooks и локальных MCP-серверов имеют доступ к секретам: они выполняются с вашими правами вне sandbox.</li><li>Если агенту нельзя без вопроса перезапускать команды вне sandbox, не используйте для такой работы auto mode: в ручном режиме разрешений такой запрос приходит с пометкой unsandboxed.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Поведение зависит от режима разрешений и версии Claude Code; в Desktop скрытие логинов на момент выпуска приостановлено, кроме отдельных конфигураций. Sandbox работает на macOS, Linux и WSL2; на Linux и WSL2 сначала нужно установить два пакета, на Windows — запускать Claude Code в WSL2.</p></div></details>
+<div class="links"><a href="https://x.com/lydiahallie/status/2131464844360716666" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener">Документация sandbox ↗</a></div></article><article class="trick rv" id="card-21" data-card-id="2132525022644248578" data-section="workflow" data-mobile-card>
+<div class="card-top"><span class="tnum">21</span><span>Исследование · Google Cloud</span></div>
+<h3>Проверять работу автономного агента скрытым ключом и мутационным тестированием: Google о 1 300 прогонах «фабрики»</h3><div class="byline">Google Cloud, статья «Designing Better Loops»; анонс @rseroter <span>· 14 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">Агенту дают спецификацию и уходят. Код компилируется, тесты зелёные, в отчёте агент пишет, что проверил все крайние случаи. Тесты он написал сам, поэтому у них те же слепые пятна, что у кода.</p><p>Google провела более 1 300 оценённых прогонов с Antigravity и Claude. В первом испытании 27 из 37 прогонов, прошедших собственные тесты агента, провалили скрытый ключ ответов. Инструкция «проверь крайние случаи» дала восьмикратное преувеличение: агенты заявили 304 проверенных случая, а проверили 37. В симуляции FlowBench-100 второй ревьюер той же семьи моделей пропускал без возражений 87–100% атак, пропущенных первым. Сработали механические gate: мутационное тестирование в цикле разработки (выжившие мутанты возвращаются агенту списком на исправление, до двух циклов), оценка готовой сборки по отдельному ключу ответов другой семьёй моделей, а в центральном merge gate — проверки «Zero-Mock» против поддельных тестовых двойников и «Ratchet», который не пускает код, ломающий ранее проходивший тест (их отдельный эффект в статье не измерен).</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Просьба «будь внимателен» даёт красивый отчёт, а gate в конвейере даёт исправление: выжившие мутанты и скрытый ключ проверяют то, чего агент не видел.</strong><p data-mobile-copy>На 720 прогонах мутационный gate сократил пробелы слабых тестов на отложенных мутантах на 14% без потери качества кода. 20 одинаковых воркеров без координации не нашли ни одного из 12 подложенных багов.</p></aside>
+<figure><div class="shot" data-full="assets/2132525022644248578-1.jpg" data-href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding" data-cap="Схема из статьи Google Cloud: за зелёным отчётом агента скрыты четыре проблемы, которые исследование проверяло на 1 300+ прогонах." data-w="1200" data-h="896" style="max-width:560px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2132525022644248578-1.jpg" alt="Схема из статьи Google Cloud: видимый слой — промпт и отчёт агента «код компилируется, тесты проходят»; скрытый слой — четыре системные проблемы: проверка по скрытым ключам, конвейер ролей против хаотичного роя, синтаксические деревья и Jujutsu вместе с Git, эхо-камера ревьюеров одной семьи моделей" decoding="async" width="1200" height="896"><span>Увеличить</span></button></div><figcaption>Схема из статьи Google Cloud: за зелёным отчётом агента скрыты четыре проблемы, которые исследование проверяло на 1 300+ прогонах.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Gate вместо инструкции <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Агент пишет код и свои тесты</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Мутанты + скрытый ключ другой модели</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Выжившие мутанты → список исправлений агенту</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Для Go-пакета, который правит агент, запустите инструмент мутационного тестирования для Go и отдайте агенту список выживших мутантов как задачу.</li><li>Держите часть приёмочных тестов вне репозитория агента и прогоняйте их в CI после его PR: так видно, сколько «зелёных» прогонов на самом деле проходят.</li><li>Если ставите второго AI-ревьюера, берите модель другой семьи и проверьте на нескольких подложенных багах, не соглашается ли он автоматически.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Сценарии — самодостаточные Python-репозитории и симуляция FlowBench-100; авторы сами пишут, что выигрыш 14% от мутаций показан на 6 задачах и его ещё нужно повторить на всех 18 задачах SWE-bench. Персону «низкой доброжелательности» для второго ревьюера проверяли в симуляции FlowBench-100 и на ревью испорченных планов в их контрольных сборках, а не на обычном code review. Код и техотчёт открыты в GoogleCloudLabs/swarm-coordinator.</p></div></details>
+<div class="links"><a href="https://x.com/rseroter/status/2132525022644248578" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding" target="_blank" rel="noopener">Статья Google Cloud ↗</a><a href="https://github.com/GoogleCloudLabs/swarm-coordinator" target="_blank" rel="noopener">Код и техотчёт ↗</a></div></article><article class="trick rv" id="card-22" data-card-id="2132616929240309832" data-section="workflow" data-mobile-card>
+<div class="card-top"><span class="tnum">22</span><span>Разбор запуска · Anthropic</span></div>
+<h3>Гонять агента по staging с нагрузкой и поломками до запуска: «chaos loop» Anthropic перед выходом Claude Docs</h3><div class="byline">Anthropic, статья «Using a chaos loop to harden the Claude Docs launch» (17 ноября); анонс @ClaudeDevs <span>· 15 декабря</span></div>
+<div class="copy" data-mobile-copy><p class="problem">За три недели до публичного запуска сервис работал на одной ноде для нескольких тысяч внутренних пользователей. Это ничего не говорило о том, выдержит ли он миллионы документов, а реального трафика для проверки не было.</p><p>Сессия Claude Code две недели работала в цикле на staging-кластере, повторяющем прод: выбрать сценарий, запустить harness нагрузки, прочитать телеметрию через Datadog MCP, предложить варианты исправления, выкатить на staging, повторить. Сценарии нарочно параноидальные: 10 млн новых документов за день, одновременное переподключение 22 000 соединений, убитый сервер посреди загрузки документа, зависшая база. Координатор раздавал работу субагентам (в самую загруженную неделю обычно около 11 одновременно, на пике 30). Заранее записаны два инварианта (документ открывается почти мгновенно; подтверждённая правка не теряется) и список решений, где нужен человек: всё трудно обратимое, например схема базы. На каждой итерации Claude дописывал недостающую телеметрию; так нашлось копирование документа на каждое нажатие клавиши, и оценка нужных подов упала с более чем 500 до примерно 50.</p></div>
+<aside class="key-point" aria-label="Главный вывод"><span class="point-label">✧ Главное</span><strong>Агент может долго укреплять сервис сам, если у него есть нагрузочный harness, телеметрия по каждой операции, записанные инварианты и явный список необратимых решений для человека.</strong><p data-mobile-copy>По данным Anthropic, к 22 сентября, через шесть дней после запуска, пользователи создали более 4,6 млн документов; на 2 млрд запросов было 60 ошибок сервера, а за сентябрь прод выкатывали 629 раз без единого отката; семь из десяти отрепетированных сценариев случились в проде.</p></aside>
+<figure><div class="shot" data-full="assets/2132616929240309832-1.png" data-href="https://claude.dev/blog/chaos-loop-claude-docs-launch/" data-cap="Схема из статьи (FIG 1): в каждой итерации два решения за человеком — выбор варианта и одобрение изменения; нагрузку подаёт harness, остальное делает Claude." data-w="2280" data-h="978" style="max-width:656px"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/2132616929240309832-1.png" alt="Схема из статьи Anthropic: одна итерация цикла: harness добавляет нагрузку, Claude читает телеметрию и предлагает варианты, вы выбираете, Claude пишет изменение и проверяет его в отдельной сессии, вы одобряете, Claude выкатывает на staging; внутри — инварианты: документ открывается мгновенно, подтверждённая правка не теряется" decoding="async" width="2280" height="978"><span>Увеличить</span></button></div><figcaption>Схема из статьи (FIG 1): в каждой итерации два решения за человеком — выбор варианта и одобрение изменения; нагрузку подаёт harness, остальное делает Claude.</figcaption></figure>
+<div class="flow-block"><p class="flow-label">Chaos loop <span>· редакция</span></p><ol class="mini-flow"><li><span class="flow-index" aria-hidden="true">01</span><span>Harness: нагрузка и поломки на staging</span></li><li><span class="flow-index" aria-hidden="true">02</span><span>Агент читает телеметрию, предлагает варианты</span></li><li><span class="flow-index" aria-hidden="true">03</span><span>Человек решает необратимое → выкатка → повтор</span></li></ol></div>
+<div class="apply-panel"><h4>↳ Как применить</h4><p class="apply-caption">Предлагаемый эксперимент в своём проекте</p><ol class="action-steps" data-mobile-copy><li>Подключите агенту MCP-сервер вашей системы наблюдаемости и попросите написать нагрузочный скрипт на десятикратный реальный трафик для staging-копии Go-сервиса.</li><li>Запишите два-три инварианта сервиса и список решений, где агент обязан остановиться и предложить варианты (схема БД, формат хранения).</li><li>Добавьте сценарии поломок: убить инстанс, подвесить базу, выкатить посреди пика — и пусть агент чинит упавшее и дописывает телеметрию.</li></ol></div>
+<details><summary>Ограничения и оговорки источника <span aria-hidden="true">＋</span></summary><div class="detail-copy" data-mobile-copy><p>Статья опубликована 17 ноября, в окно попал её анонс. Расход — около $125 000 инференса по прайс-листу Claude Fable 5.2; для небольшого сервиса автор оценивает двухнедельный цикл в $3 000–10 000, но сам так не запускал. Использовалась внутренняя исследовательская модель, сопоставимая с Fable 5.2. Сервис написан на Rust ради «читаемой» памяти без сборщика мусора; Go команда не сравнивала, автор прямо говорит, что это их опыт, а не замер.</p></div></details>
+<div class="links"><a href="https://x.com/ClaudeDevs/status/2132616929240309832" target="_blank" rel="noopener">Пост в X ↗</a><a href="https://claude.dev/blog/chaos-loop-claude-docs-launch/" target="_blank" rel="noopener">Статья Anthropic ↗</a></div></article></div></section>
+<section class="wrap" id="radar"><div class="shead"><span class="num">◎</span><h2>На что обратить внимание</h2></div><p class="lead">Материалы с полезной идеей, но с конкретным пробелом проверки: источник — видео или короткий пост, функция не новая или механизм раскрыт не полностью.</p><div class="review-box"><ul class="radar"><li><strong>Спецификация с интервью и HTML-мокапы перед сборкой.</strong> @trq212 советует для сложного проекта сначала писать спеку, просить модель проинтервьюировать вас, делать интерактивные HTML-мокапы и собирать по частям, а не «одним выстрелом». Это совет из опыта, без сравнения подходов. <a href="https://x.com/trq212/status/2132202069406994826" target="_blank" rel="noopener" style="text-decoration:underline">пост ↗</a></li><li><strong>Effort по сообщению без потери prompt cache.</strong> В Claude API системное сообщение с <code>output_config.effort</code> меняет effort для следующих ходов, не трогая кэшированный префикс. Функция в beta с 1 сентября; на этой неделе о ней напомнил Advent of Claude. <a href="https://x.com/adocomplete/status/2131494241884889199" target="_blank" rel="noopener" style="text-decoration:underline">пост ↗</a></li><li><strong>context-mode: вывод инструментов в SQLite-песочнице.</strong> Похожая на ARC идея: команды и чтения идут в локальную песочницу, индексируются в SQLite, агенту возвращается только нужный фрагмент. Цифра «ответ меньше на 99,4%» — из поста, репозиторий мы не проверяли. <a href="https://x.com/LLMpsycho/status/2132147002830201211" target="_blank" rel="noopener" style="text-decoration:underline">пост ↗</a></li><li><strong>Spotlight и много агентов на macOS.</strong> Если параллельные агенты постоянно создают worktree и артефакты сборки, Spotlight переиндексирует ~/Code и грузит CPU; автор советует исключить папку из индекса. Замер — только скриншот. <a href="https://x.com/mhenrixon/status/2130361566247735634" target="_blank" rel="noopener" style="text-decoration:underline">пост ↗</a></li><li><strong>Непрерывная оценка skills и MCP-серверов.</strong> Waldek Mastykarz (Microsoft): lockfile фиксирует версии расширений, но модель и агент меняются, поэтому eval расширения нужно перезапускать при каждом их обновлении и мерить lift или drag. Подход без готового инструмента. <a href="https://x.com/waldekm/status/2130198206789128323" target="_blank" rel="noopener" style="text-decoration:underline">пост ↗</a></li><li><strong>LayerFS 2.0.</strong> Файловая система для агентов: каждый вызов инструмента становится коммитом в общем Store, конфликты ловятся при коммите. Pre-release, проверок вне README нет. <a href="https://x.com/yifanxu_ephai/status/2131705629085499741" target="_blank" rel="noopener" style="text-decoration:underline">пост ↗</a></li></ul></div></section>
+<section class="wrap" id="plan"><div class="shead"><span class="num">↳</span><h2>Что попробовать на неделе</h2></div><div class="review-box"><label><input type="checkbox" data-plan="p1"><span>Собрать из истории одного Go-сервиса список PR с revert или hotfix и прогнать на нём <code>/eval-builder</code> или своё AI-ревью.</span></label><label><input type="checkbox" data-plan="p2"><span>Перенести из AGENTS.md правила про необратимые действия в deny-правила permissions или PreToolUse hook.</span></label><label><input type="checkbox" data-plan="p3"><span>Поставить ARC или аналог на одну длинную сессию с <code>go test ./...</code> и сравнить расход контекста.</span></label></div></section>
+<section class="wrap" id="funnel"><div class="shead"><span class="num">⌕</span><h2>Как отбирали материалы</h2></div><div class="review-box funnel"><p>Зеркало nitter на этой неделе не отвечало, поэтому корпус собран из нативного поиска X в отдельной вкладке Chrome с паузой 30 секунд между запросами. X перевёл первую страницу поиска на серверный рендеринг, и сборщик читал её из документа, а следующие страницы — из ответов API. Авторский слой прочитан по вкладке «Последнее» до начала недели, тематический — по вкладке «Популярное», то есть это самые заметные посты по 25 запросам, а не полный перебор.</p><p>Размер корпуса — 3 184 (постов в окне недели). Очередь чтения задаёт распространение: репосты весят втрое больше лайков. Верхние 60 постов и собственные посты всех 15 ключевых авторов просмотрены независимо от места в рейтинге; ещё около 1 350 постов с признаками инженерной темы просмотрены по тексту.</p><p>Источники 30 кандидатов прочитаны целиком: статьи, документация, README, PR на GitHub и статьи на arXiv. Каждая карточка прошла отдельную попытку опровержения по сохранённому тексту источника, формулировки сужены по найденным замечаниям. Второй проход искал пропущенные практики семью отдельными поисками: Go, sandbox и permissions, code review, авторизация MCP, память, CI и мутационное тестирование. Из него в выпуск попали проверка переноса на Go, Workload Authorization Grant, async tools, chaos loop и исследование Google Cloud.</p><p>В выпуск вошли 22 материала. Повторы прошлых выпусков (аудит текста для агента, команда harness-audit, skills через MCP) не брали отдельными карточками.</p></div></section>
+<section class="wrap"><div class="shead"><span class="num">#</span><h2>Метаданные</h2></div><div class="meta"><div><b>период</b> 8–15 декабря 2026 (UTC)</div><div><b>корпус / прочитано / в выпуске</b> 3 184 / 30 / 22</div><div><b>источники</b> 25 тематических запросов и 28 авторов из списка источников; второй проход — 7 поисков</div><div><b>пробелы сбора</b> Matt Pocock не публиковал постов за неделю (поиск X по автору пуст); тематический слой — выборка «Популярное», не полный перебор; пять X Articles и тред об evals в OpenAI не удалось извлечь ни Firecrawl, ни браузером, поэтому они оценены только по тексту поста</div></div></section></main><footer>X WEEKLY · 2026-12-15</footer>
+<div id="lb" role="dialog" aria-label="Увеличенное изображение" aria-modal="true" aria-hidden="true"><button class="close" aria-label="Закрыть изображение">×</button><img id="lbimg" alt="Увеличенное изображение источника"><div class="lbcap" id="lbcap"></div><a class="lbbtn" id="lbbtn" target="_blank" rel="noopener">Открыть первоисточник ↗</a></div>
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var prog=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;prog.style.width=((h.scrollTop)/(h.scrollHeight-h.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  var navlinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var secs=navlinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;navlinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)spy.observe(s);});
+
+  // lightbox: data-full = картинка, data-href = твит
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap'),lbbtn=document.getElementById('lbbtn');
+  document.querySelectorAll('.shot[data-full]').forEach(function(s){
+    s.addEventListener('click',function(){
+      lbimg.src=s.getAttribute('data-full');
+      lbcap.textContent=s.getAttribute('data-cap')||'';
+      var href=s.getAttribute('data-href');
+      if(href){lbbtn.href=href;lbbtn.style.display='inline-flex';}else{lbbtn.style.display='none';}
+      lb.classList.add('on');
+    });
+  });
+  function close(){lb.classList.remove('on');lbimg.src='';}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('close'))close();});
+  lbbtn.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  document.querySelectorAll('.check').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('done');});});
+})();
+</script><script>
+(()=>{
+const search=document.querySelector('#search'),only=document.querySelector('#only-new'),cards=[...document.querySelectorAll('[data-card-id]')];
+function filter(){const q=search.value.toLocaleLowerCase('ru').trim();let shown=0;cards.forEach(c=>{c.hidden=(only?.checked&&c.dataset.new!=='true')||(q&&!c.textContent.toLocaleLowerCase('ru').includes(q));if(!c.hidden){shown++;c.classList.add('in')}});document.querySelectorAll('.topic').forEach(s=>s.hidden=![...s.querySelectorAll('[data-card-id]')].some(c=>!c.hidden));document.querySelector('#result').textContent=`Показано ${shown} из ${cards.length}`;document.querySelector('#empty').hidden=shown!==0;window.dispatchEvent(new Event('scroll'));}
+search.addEventListener('input',filter);only?.addEventListener('change',filter);
+const lb=document.querySelector('#lb');let previous;
+new MutationObserver(()=>{const open=lb.classList.contains('on');lb.setAttribute('aria-hidden',String(!open));if(open){previous=document.activeElement;document.body.style.overflow='hidden';lb.querySelector('.close').focus()}else{document.body.style.overflow='';if(previous)previous.focus()}}).observe(lb,{attributes:true,attributeFilter:['class']});
+lb.addEventListener('keydown',e=>{if(e.key==='Tab'){const focusable=[lb.querySelector('.close'),lb.querySelector('#lbbtn')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable[1].focus()}else if(!e.shiftKey&&document.activeElement===focusable[1]){e.preventDefault();focusable[0].focus()}}});
+document.querySelectorAll('[data-plan]').forEach(c=>{const key='x-digest:'+document.body.dataset.digestDate+':'+c.dataset.plan;try{c.checked=localStorage.getItem(key)==='true'}catch{}c.addEventListener('change',()=>{try{localStorage.setItem(key,String(c.checked))}catch{}})});
+})();
+</script>
+<script>(()=>{const i=document.getElementById('lbimg');document.querySelectorAll('.shot[data-full]').forEach(sh=>sh.addEventListener('click',()=>{const w=+sh.dataset.w,h=+sh.dataset.h;const set=(k,v)=>i.style.setProperty(k,v,'important');set('width','auto');set('height','auto');set('max-width',Math.min(w/2,innerWidth*0.94)+'px');set('max-height',Math.min(h/2,innerHeight*0.75)+'px')}));})();</script>
+</body></html>
